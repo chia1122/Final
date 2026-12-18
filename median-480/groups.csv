@@ -1,0 +1,13 @@
+Group,N,Additive,Subtractive,Majority,MedianM90,MedianError_dB,Both,Neither,Ambiguous,ClearA,ClearS
+cat,40,32,8,Additive,4,5.13070426414722,8,1,9,26,5
+chirping_birds,40,7,33,Subtractive,17,2.81666135271672,5,16,21,1,18
+cow,40,37,3,Additive,6,2.87101415514759,21,1,22,17,1
+crickets,40,10,30,Subtractive,20,2.86168828375088,5,12,17,7,16
+crow,40,7,33,Subtractive,16,2.62319664363353,3,5,8,2,30
+dog,40,32,8,Additive,7,3.88204959622928,3,7,10,28,2
+frog,40,21,19,Additive,10,3.04416128039432,6,9,15,15,10
+hen,40,23,17,Additive,9,3.12205647530628,3,2,5,21,14
+insects,40,19,21,Subtractive,8,2.13082302891827,23,1,24,2,14
+pig,40,9,31,Subtractive,17,2.69757154559244,2,13,15,4,21
+rooster,40,39,1,Additive,4.5,7.74267681283788,0,5,5,35,0
+sheep,40,10,30,Subtractive,14.25,2.50174987234503,9,9,18,1,21

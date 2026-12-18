@@ -1,0 +1,5 @@
+﻿group,full_add,half_add,add_to_sub,sub_to_add,half_add_20dB,half_add_10dB
+cat,32,39,1,8,38,36
+dog,32,31,1,0,27,6
+pig,9,12,3,6,6,2
+sheep,10,21,0,11,20,9

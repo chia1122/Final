@@ -1,0 +1,13 @@
+group,n,OriginalA,MedianA,MedianS,Ambiguous,BalancedA
+cat,19,11,13,6,6,13
+chirping_birds,40,1,10,30,21,8
+cow,40,15,38,2,21,37
+crickets,40,5,10,30,17,10
+crow,40,4,7,33,7,7
+dog,40,24,32,8,10,32
+frog,40,14,22,18,14,21
+hen,40,12,25,15,7,24
+insects,40,10,21,19,24,19
+pig,40,1,9,31,15,9
+rooster,40,37,39,1,5,39
+sheep,40,0,10,30,18,10

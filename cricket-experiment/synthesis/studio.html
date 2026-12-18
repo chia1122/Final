@@ -1,0 +1,53 @@
+<section id="studio" aria-label="即時合成試聽" hidden>
+  <div class="pick" role="group" aria-label="選擇錄音">
+    <button data-clip="1" aria-pressed="true"><span>01</span><b>成組短鳴</b><small>4.5 kHz</small></button>
+    <button data-clip="2" aria-pressed="false"><span>02</span><b>背景已減弱</b><small>5 kHz</small></button>
+    <button data-clip="3" aria-pressed="false"><span>03</span><b>保留環境聲</b><small>5 kHz</small></button>
+    <button data-clip="4" aria-pressed="false"><span>04</span><b>較低的長顫音</b><small>2.35 kHz</small></button>
+  </div>
+  <div class="monitor" id="monitor">
+    <div class="monitorhead"><strong id="now">加法合成</strong><small id="sourceID"></small><span id="clock">0.00 / 3.00 s</span></div>
+    <div class="wavebox">
+      <canvas id="wave" aria-hidden="true"></canvas>
+      <div id="marker"></div>
+      <input type="range" min="0" max="2999" value="0" id="seek" step="1" aria-label="設定播放位置">
+    </div>
+    <div class="ruler" aria-hidden="true"><span>0</span><span>0.5</span><span>1.0</span><span>1.5</span><span>2.0</span><span>2.5</span><span>3.0 s</span></div>
+    <div class="transport">
+      <button id="play" class="play"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 2L18 10L5 18Z"/></svg><span>播放</span></button>
+      <div class="modes" role="group" aria-label="切換試聽版本">
+        <button data-mode="r" aria-pressed="false">參考音</button><button data-mode="a" aria-pressed="true">加法合成</button><button data-mode="s" aria-pressed="false">減法合成</button>
+      </div>
+      <label class="looper"><input type="checkbox" id="loop" checked>循環播放</label>
+    </div>
+  </div>
+  <div class="strips">
+    <div class="strip stripA">
+      <div class="knob"><label for="rangeA">加法合成 <span>正弦波上限 K</span></label><input type="number" inputmode="numeric" id="numA" aria-label="加法正弦波數量" min="1" max="32" step="1" value="8"></div>
+      <input type="range" id="rangeA" min="1" max="32" value="8" step="1">
+      <div class="ends"><span>1 條</span><span>32 條</span></div>
+      <div class="reading"><span>主峰 <b id="peakA">—</b></span><span><abbr title="相對參考音的平均對數頻譜距離">LSD</abbr> <b id="lsdA">—</b></span></div>
+    </div>
+    <div class="strip stripS">
+      <div class="knob"><label for="rangeS">減法合成 <span>LPC 階數 P</span></label><input type="number" inputmode="numeric" id="numS" min="2" max="64" step="1" value="24" aria-label="LPC 階數"></div>
+      <input type="range" id="rangeS" min="2" max="64" value="24" step="1">
+      <div class="ends"><span>2 階</span><span>64 階</span></div>
+      <div class="reading"><span>主峰 <b id="peakS">—</b></span><span><abbr title="相對參考音的平均對數頻譜距離">LSD</abbr> <b id="lsdS">—</b></span></div>
+    </div>
+  </div>
+  <div class="actions">
+    <button id="reset">還原預設值</button>
+    <div id="status" role="status" aria-live="polite">準備合成…</div>
+    <button id="download" disabled>下載本版 WAV</button>
+    <button id="sequence" disabled>下載三版比較</button>
+  </div>
+  <div id="warning" role="alert" hidden></div>
+  <p class="methint">主峰取自整段的累加功率譜。LSD 越小，頻譜越接近同組參考音。兩種合成都保留原本的鳴叫節奏。</p>
+  <details id="liveDetails"><summary>查看目前設定的頻率與濾波器係數</summary>
+    <p id="frameInfo"></p>
+    <h3 id="liveAtitle">加法合成</h3>
+    <div class="tablewrap"><table><thead><tr><th>峰序</th><th>頻率（Hz）</th><th>振幅</th><th>相位（rad）</th></tr></thead><tbody id="liveA"></tbody></table></div>
+    <p>依選峰順序排列。振幅為音框正規化前的擬合值，相位以框中央為時間原點。實際峰數可能小於 K。</p>
+    <h3 id="liveStitle">減法合成</h3><dl id="liveS" class="coeffs"></dl>
+  </details>
+</section>

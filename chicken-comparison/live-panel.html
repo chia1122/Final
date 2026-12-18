@@ -1,0 +1,48 @@
+<div class="live" hidden>
+  <div class="modes" role="group" aria-label="{animal}試聽版本">
+    <button type="button" data-play="A" aria-pressed="true"><b>A</b> 原音</button>
+    <button type="button" data-play="B" aria-pressed="false"><b>B</b> 加法</button>
+    <button type="button" data-play="C" aria-pressed="false"><b>C</b> 減法</button>
+  </div>
+  <div class="transport">
+    <button type="button" class="toggle" aria-label="播放{animal}" title="播放">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path class="play-icon" d="M7 4 20 12 7 20Z"/><path class="pause-icon" d="M6 5H10V19H6ZM14 5H18V19H14Z"/></svg>
+    </button>
+    <div class="timeline">
+      <canvas width="920" height="130" aria-hidden="true"></canvas>
+      <div class="played"></div>
+      <input class="seek" type="range" step="0.01" min="0" max="{duration}" value="0" aria-label="{animal}播放位置（秒）">
+    </div>
+    <div class="clock"><strong>0.00</strong><small>/ {duration} s</small></div>
+  </div>
+  <div class="switches">
+    <label><input type="checkbox" class="loop" checked>循環{loopname}</label>
+    <button class="export" type="button" title="儲存目前選取版本，完整 5 秒">下載 A · WAV</button>
+  </div>
+  <div class="param" data-mode="B">
+    <div class="paramhead">
+      <div><b>正弦波數量</b> <small>Additive</small></div>
+      <div class="stepper">
+        <button type="button" data-step="-1" aria-label="{animal}減少一個正弦波">−</button>
+        <output>5 個</output>
+        <button type="button" data-step="1" aria-label="{animal}增加一個正弦波">+</button>
+      </div>
+    </div>
+    <div class="range"><small>1</small><input type="range" min="1" max="32" value="5" step="1" aria-label="{animal}加法正弦波數量"><small>32</small></div>
+  </div>
+  <div class="param" data-mode="C">
+    <div class="paramhead">
+      <div><b>LPC 階數</b> <small>Subtractive</small></div>
+      <div class="stepper">
+        <button type="button" data-step="-1" aria-label="{animal}降低一階 LPC">−</button>
+        <output>24 階</output>
+        <button type="button" data-step="1" aria-label="{animal}提高一階 LPC">+</button>
+      </div>
+    </div>
+    <div class="range"><small>2</small><input type="range" min="2" max="64" value="24" step="1" aria-label="{animal}減法 LPC 階數"><small>64</small></div>
+  </div>
+  <div class="panel-foot">
+    <div role="status" class="status" aria-live="polite">已選 A 原音</div>
+    <button type="button" class="reset">還原 5 個 / 24 階</button>
+  </div>
+</div>

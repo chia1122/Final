@@ -1,0 +1,14 @@
+﻿group,n,active_frames,old_median_m90,new_median_m90,old_m_limit,new_m_limit,lpc_limit_db,old_additive,old_subtractive,old_majority,fixed_additive,fixed_subtractive,fixed_majority,new_additive,new_subtractive,new_majority,fixed_changed,changed,a_to_s,s_to_a,old_ambiguous,new_ambiguous
+cat,40,10644,4.0,4.0,10.0,9.0,2.95543138325232,32,8,Additive,34,6,Additive,32,8,Additive,2,0,0,0,9,9
+chirping_birds,40,15220,17.0,13.5,10.0,9.0,2.95543138325232,7,33,Subtractive,11,29,Subtractive,11,29,Subtractive,4,4,0,4,21,16
+cow,40,12572,6.0,6.0,10.0,9.0,2.95543138325232,37,3,Additive,38,2,Additive,34,6,Additive,1,3,3,0,22,22
+crickets,40,16955,20.0,13.0,10.0,9.0,2.95543138325232,10,30,Subtractive,16,24,Subtractive,16,24,Subtractive,6,6,0,6,17,13
+crow,40,14277,16.0,15.0,10.0,9.0,2.95543138325232,7,33,Subtractive,8,32,Subtractive,7,33,Subtractive,1,0,0,0,8,7
+dog,40,7727,7.0,6.0,10.0,9.0,2.95543138325232,32,8,Additive,34,6,Additive,32,8,Additive,2,0,0,0,10,10
+frog,40,14086,10.0,8.0,10.0,9.0,2.95543138325232,21,19,Additive,24,16,Additive,24,16,Additive,3,3,0,3,15,12
+hen,40,12450,9.0,8.0,10.0,9.0,2.95543138325232,23,17,Additive,26,14,Additive,25,15,Additive,3,2,0,2,5,5
+insects,40,15240,8.0,7.0,10.0,9.0,2.95543138325232,19,21,Subtractive,20,20,Tie,17,23,Subtractive,1,2,2,0,24,25
+pig,40,13739,17.0,14.0,10.0,9.0,2.95543138325232,9,31,Subtractive,9,31,Subtractive,9,31,Subtractive,0,0,0,0,15,16
+rooster,40,7110,4.5,4.5,10.0,9.0,2.95543138325232,39,1,Additive,39,1,Additive,39,1,Additive,0,0,0,0,5,4
+sheep,40,15749,14.25,13.0,10.0,9.0,2.95543138325232,10,30,Subtractive,10,30,Subtractive,8,32,Subtractive,0,2,2,0,18,16
+ALL,480,155769,10.0,9.0,10.0,9.0,2.95543138325232,246,234,Additive,269,211,Additive,254,226,Additive,23,22,7,15,169,155

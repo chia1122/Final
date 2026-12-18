@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>烏鴉的高 M90，能決定合成方法嗎？ ｜ ASAS</title>
+<style>
+:root{--ink:#162d4b;--teal:#00766e;--blue:#245bb6;--gold:#e6a02f;--muted:#526783;--line:#d7e0ed}
+*{box-sizing:border-box}html{scroll-padding-top:18px}body{margin:0;background:white;color:var(--ink);font:17px/1.85 "Segoe UI","Microsoft JhengHei","Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer,nav{width:min(1050px,91%);margin:auto}header{padding:50px 0 28px}body:before{display:block;content:"";height:6px;background:linear-gradient(90deg,#193765 0 58%,#007c79 58% 91%,#df9a27 91%)}
+.kicker,.num{font-size:14px;letter-spacing:1.9px;font-weight:700;color:var(--teal)}
+h1,h2,h3{line-height:1.36;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.4vw,52px);margin:18px 0}h2{font-size:clamp(27px,3.3vw,35px);margin:10px 0 19px}h3{font-size:22px;margin:29px 0 9px}
+p{margin:10px 0 15px}p,li{max-width:55em}strong{color:#0b4569}a{color:#174f9f;text-underline-offset:4px}
+.lead{font-size:clamp(18px,2vw,21px);line-height:1.75;margin:12px 0 26px;max-width:47em}
+nav{display:flex;flex-wrap:wrap;gap:8px 26px;border-block:1px solid var(--line);padding:13px 0}
+nav a{font-size:15px;font-weight:700;text-decoration:none}nav a:hover{text-decoration:underline}
+nav a:last-child{margin-left:auto;color:var(--teal)}section{padding:45px 0;border-bottom:1px solid var(--line)}
+small,.note,figcaption,footer{font-size:15px;line-height:1.75;color:var(--muted)}
+aside{margin:23px 0 8px;padding:15px 20px;border-inline-start:4px solid var(--teal);background:#eef8f6}
+figure{margin:25px 0;border:1px solid var(--line)}img{display:block;width:100%;height:auto}
+.scroll{overflow-x:auto;margin:18px 0 12px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:15px;line-height:1.5;text-align:right}
+th,td{border-bottom:1px solid var(--line);padding:11px 12px}thead{background:#edf3fa;color:#26456d}th:first-child{text-align:left}
+tbody tr:hover{background:#f3f9fa}tbody th{color:#165b61}details{margin:15px 0;border-block-start:1px solid var(--line);padding-top:10px}
+summary{font-weight:700;cursor:pointer;color:#155d76}summary:hover{color:var(--teal)}details p{font-size:16px}
+#labels td:last-child{white-space:normal;min-width:300px;text-align:left}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px 25px}
+.listenline{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:15px;color:var(--muted);margin:14px 0}
+.listenline audio{height:39px;width:min(390px,100%)}
+footer{padding:26px 0 50px;overflow-wrap:anywhere}
+@media(max-width:710px){.two{grid-template-columns:1fr}body{font-size:16px}section{padding:32px 0}header{padding-top:32px}nav{gap:6px 16px}nav a:last-child{margin-left:0}th,td{padding:10px 9px}figure{overflow:auto}img{min-width:685px}h1{line-height:1.3}table{font-size:14px}}
+@media print{body{font-size:11pt}main,header,footer{width:98%}nav,#lab,.listenline,details:not([open]){display:none}section{padding:12pt 0}h2,h3{break-after:avoid}figure,table,aside{break-inside:avoid}figure{max-width:94%}th,td{font-size:9pt;padding:5px}img{min-width:0}}
+</style>
+</head><body>
+<header id="top">
+<div class="kicker">ASAS　/　聲音分析與合成　　ESC-50　·　80 段環境錄音</div>
+<h1>烏鴉的高 M90，能決定合成方法嗎？</h1>
+<p class="lead">同一批烏鴉錄音，<strong>自由十峰</strong>最能還原波形，<strong>白噪音加 LPC</strong>則以較少參數保留頻譜輪廓。先決定要重建哪一種特徵，再看 M90，才能解釋兩種結果為什麼同時成立。</p>
+{{overview}}
+<p class="note">上表每檔一票，最後三欄為完整五秒的波形重建解釋率中位數。來源按原始錄音 ID 去重，同一來源可切出多檔，來源數不能當成動物個體數。</p>
+</header>
+<nav aria-label="章節"><a href="#slice">01　選段</a><a href="#pitch">02　基頻</a><a href="#her">03　諧波</a><a href="#models">04　合成</a><a href="#method">計算與來源</a><a href="#lab">▶　直接試聽或盲評</a></nav>
+<main>
+<section id="slice">
+<div class="num">01　/　完整錄音與單次叫聲</div>
+<h2>只加上後三秒，推薦就從減法變成加法</h2>
+<p>先聽 <strong>2-109231-C-9.wav</strong>。前兩秒能辨認出兩次叫聲，後面留下較弱的低頻聲。計算中位數時，每個通過音量門檻的音框權重都相同，所以音量小、持續久的聲音也會改變全檔結果。</p>
+<div class="listenline"><audio controls preload="metadata" id="caseaudio" aria-label="選段翻轉案例原音"></audio><span>完整五秒原音，請先調低音量</span></div>
+{{fig1}}
+<p>獨立裁切前兩秒，169 框的 M90 中位數為 <strong>17</strong>，LPC 誤差為 2.82 dB。完整五秒的 M90 為 <strong>4</strong>，LPC 誤差為 2.18 dB。按全檔中心時間切開看，後三秒有 256 框，超過全檔的一半，這些框的 M90 中位數只有 2。單看全檔的 4，就會低估前段叫聲需要的頻帶數。</p>
+<h3>這種翻轉有多常見？</h3>
+<p>先依試聽和時頻圖檢查 40 檔烏鴉，再用固定下來的 68 個片段計算指標。每檔每類最多一段。B 的主叫聲可分辨，C 有兩組聲音同時出現的跡象，D 未聽到明顯叫聲。C 可能混有其他鳥種，無法確認個體數。片段都保留原有的環境聲。</p>
+{{segments}}
+<p class="note">追蹤率指自相關係數達 0.70 的有效框比例。HER₁₂ 是全體有效框按候選基頻計算的前十二條諧波能量占比。最後兩欄使用實際重建波形。D 組追蹤率中位數為零，仍有 37.1% 的候選 HER₁₂，偏移對照也有 25.3%，因此不能直接把這個值當成已確認的諧波。各組錄音組成不同，以下改用同檔配對。</p>
+{{pairs}}
+<p class="note">同一檔先算片段減全檔，再取跨檔中位數。後四欄的單位是百分點，M90 單位是頻帶數。配對差的中位數可能與兩個中位數相減不同。</p>
+<aside><strong>32 段單次叫聲中有 5 段改票。</strong>其中 4 段從減法改成加法，另 1 段反向。基頻追蹤率有 15 段上升、13 段下降、4 段持平。選段會影響個別結果，仍不足以解釋整批烏鴉的低追蹤率。</aside>
+<details id="labels"><summary>查閱 68 段的起訖時間與判讀依據</summary>
+<p>按檔名逐一查看，優先選取時間最早且起落清楚的合格片段。共有 39 檔可選段。3-124925-A-9.wav 起頭已在發聲，餘響後為補零，僅保留全檔。這是單次標記，未做多位評分者的一致性檢查。先前已知題述案例的整體結果。</p>
+{{annotation}}</details>
+</section>
+<section id="pitch">
+<div class="num">02　/　基頻追蹤與週期性</div>
+<h2>能追蹤的部分變化較快，但大多數音框仍無法判斷</h2>
+<p>長窗下，烏鴉每檔追蹤率的中位數只有 <strong>5.0%</strong>。只看前後兩框皆通過門檻的連續區間，烏鴉每 11.61 ms 的基頻絕對變化中位數為 <strong>5.62 Hz</strong>，公雞為 <strong>1.76 Hz</strong>。斷軌處沒有插值，也不跨過空白段計算變化。</p>
+{{fig2}}
+{{pitch}}
+<p class="note">括號是可計算的檔數。基頻與四分位距至少需要 10 個通過框，變化量至少需要 5 對相鄰通過框。自相關 r 是每檔所有有效框的中位數再跨檔取中位數。不同錄音中可能測到其他聲源，也可能有倍頻或半頻誤判。</p>
+<h3>換用第二種估測方法</h3>
+{{windows}}
+<p>自相關法（ACF）通過 1,452 / 14,277 個烏鴉有效框。用 YIN 的累積平均正規化差分與 0.10 門檻，長窗僅 7 檔有通過框，共 110 框，所以逐檔中位數為 0%。短窗放寬至 0.20 後也只有 3.4%。兩種方法的門檻尺度不同，這些是<strong>可用比例</strong>，沒有人工真值可計算音高正確率。</p>
+<p>在有足夠連續框的 29 檔烏鴉中，M90 與相鄰基頻變化量的 Spearman 相關為 −0.094。能觀察到局部快速變化，卻看不出變化越快的檔案就有越高的 M90。</p>
+</section>
+<section id="her">
+<div class="num">03　/　諧波能量占比</div>
+<h2>偏移基頻後，烏鴉的諧波頻帶仍有多少能量？</h2>
+<p>對每一框，在 k × f₀ 附近各取一個小頻帶，合併後計算占 80–10,000 Hz 總能量的比例。接著故意把基頻往上、往下各移 10%，用同樣頻寬重算並平均。若原來的能量只因頻帶選得多而增加，偏移後也可能得到高占比。</p>
+{{fig3}}
+{{her}}
+<p class="note">全部欄含每類 40 檔的低可信候選。通過欄只看 r ≥ 0.70 的音框，且每檔至少有 10 框，烏鴉剩 25 檔，公雞 40 檔。偏移欄與左側使用相同的框。這兩種取樣結果不能直接相減來估計噪音。</p>
+<p>為了在同一框內比較，先計算原值減偏移值，再逐檔彙整。烏鴉 HER₁₂ 的配對增幅中位數是 <strong>12.4 個百分點</strong>，公雞是 <strong>65.0 個百分點</strong>。烏鴉在高 M90 框（&gt; 10）的追蹤率中位數只有 2.1%。候選基頻來自同一段訊號，偏移比較提供對齊線索，不能單獨證實共同基頻。</p>
+<aside><strong>值得單獨聽的反例</strong>　2-108766-A-9.wav 的 1.11–1.84 秒，59 框中有 31 框達標。全片段 HER₁₂ 為 88.4%，偏移後為 13.1%，時變十諧波的波形解釋率達 87.6%。這是看完結果後挑選的示例，整體分析仍包含所有片段。</aside>
+<h3>相同的 M90 可以由不同機制造成</h3>
+<p>再用已知結構的人工訊號測試演算法。六條乾淨的諧波，讓共同基頻每秒起伏十次，就能把 M90 從 6 推到 16。這時長窗完全追不到基頻，短窗卻全部通過。真實烏鴉縮短窗長後只有 7.9% 通過，和這個單一變調情境不同。</p>
+{{controls}}
+<p class="note">人工訊號各兩秒，等振幅諧波以 400 Hz 為基頻。變調組的 f₀(t) = 400 + 70 sin(2π × 10t) Hz。噪音限制在分析頻段，混合組訊噪比為 0 dB。這些訊號只用於檢查方法，未納入任何動物統計。單獨噪音仍有約 15% 的 HER，說明頻帶本身會收進部分非諧波能量。</p>
+</section>
+<section id="models">
+<div class="num">04　/　加法、減法與混合式合成</div>
+<h2>33 票推薦減法，能預測哪一種重建品質？</h2>
+<p>拿白噪音加 LPC（S1）和自由十峰（A2）逐檔比。原本投減法的 33 檔，S1 全部有較低的對數頻譜距離（LSD）。<strong>原本投加法的 7 檔也完全相同。</strong>若改比波形，40 檔都是 A2 較好。因此這批資料支持按用途選方法，沒有證據顯示原始票數能把兩種優勝情況分開。</p>
+{{fig4}}
+<div class="two"><div><h3>要保留原波形</h3><p>烏鴉自由十峰可解釋 67.8%，時變十諧波只有 18.2%。把十諧波的基頻固定在整段的代表值，解釋率進一步降至 7.6%。逐框調整基頻有幫助，但在多數錄音裡，強迫十條頻率共用一個候選基頻會漏掉重要成分。</p></div>
+<div><h3>要保留頻譜輪廓</h3><p>白噪音加 LPC 的包絡誤差為 3.30 dB，週期脈衝加 LPC 為 11.33 dB。兩者都使用 24 階濾波器。脈衝需要可靠基頻，這批錄音的候選值常不穩定。即使用接近的參數量比較，白噪音加 LPC 的 LSD 在 40 檔都低於自由八峰。</p></div></div>
+<aside><strong>混合式值得多付多少成本？</strong>　H1 每框用 46 個參數，比 S1 的 25 個多 84%。換五組隨機種子後，每次先算每檔 S1 減 H1 的 LSD，再取 40 檔中位數，改善僅 0.029–0.035 dB。33 檔在五次都改善。能否聽出差別仍須收集盲聽評分。</aside>
+<details><summary>展開烏鴉與公雞逐方法成績，含等音量波形、固定基頻及近似成本對照</summary>
+<h3>烏鴉　40 檔</h3>{{crow}}
+<h3>公雞　40 檔</h3>{{rooster}}
+<p>每秒參數量依通過音量門檻的框數計算，公雞保留的框較少。近似成本比較用自由八峰 24 個參數對 S1 的 25 個、S2 的 26 個。H1 的成本較高，未與其他組硬性配平。原音列用於檢查指標。參數數量無法直接換算為檔案位元率或運算速度。</p>
+</details>
+</section>
+<section id="lab">
+<div class="num">試聽　/　七組錄音，每組七個重建版本</div>
+<h2>先聽原音，再比叫聲的起伏與底噪</h2>
+<p>第 1–4 組來自同一段烏鴉錄音。第 5 組可聽到前後段的差異，第 6 組有清楚的諧波，第 7 組是公雞。短片段可開循環。想直接比較 A2、S1、H1，可點播放器下方的「直接顯示方法」。</p>
+{{audio}}
+<p class="note">同組各版本先匹配整段 RMS，再以共同增益將最高峰限制在 90% 滿刻度。這會放大較弱的背景，跨組音量不能反映原始強弱。各版本均為 44.1 kHz、16 位元單聲道。盲評依原音相似度給分，沒有預填的聽眾結果。</p>
+<script>
+const ca=document.getElementById('caseaudio'), ea=document.getElementById('ce-audio');
+ca.src=LISTEN[4].clips.Original;
+ca.addEventListener('play',()=>ea.pause());
+ea.addEventListener('play',()=>ca.pause());
+</script>
+</section>
+<section id="method">
+<div class="num">判讀與重現</div>
+<h2>期末報告可以怎麼下結論？</h2>
+<p class="lead">公雞的能量集中在少數強峰，烏鴉的峰值較分散，部分單聲仍有清楚的諧波。這批錄音裡，M90 無法單獨區分豐富諧波、快速變調和非週期成分。若要保存波形，優先試自由選峰。若重視頻譜輪廓與參數量，可先試白噪音加 LPC，再用盲聽判斷是否值得增加諧波。</p>
+<h3>和 Mates 等人的研究如何對讀？</h3>
+<p>Mates 等人（2015）選出 18 隻美洲烏鴉的 1,674 次高訊噪比、諧波豐富且無其他鳥聲重疊的叫聲。其模型允許週期在框內改變，平均涵蓋濾波後每框 92.90% 的能量。本實驗是不同來源的環境錄音，不能假定鳥種或發聲個體一致。我們的 HER 是頻帶功率比，A4 是框內固定、逐框更新頻率的重建。三個數字不在同一量尺上。</p>
+<details open><summary>分析設定與判讀限制</summary>
+<p><strong>音框與計票</strong>　44.1 kHz。每 512 點移動一次，取完整的 2,048 點框，去平均後的功率須達該區間峰值的 0.001。用 Hann 窗計算頻譜。M90 依局部峰值由高到低，各取中心與左右各 2 格，已計過的格不再加總，不足時從剩餘最強格補足。達到頻段功率 90% 所需的頻帶數即為 M90。沿用 480 檔校準值，若 M90 / 10 ≤ LPC 誤差 / 2.955431 就投加法。</p>
+<p><strong>選段與來源</strong>　裁切後重新分框、決定音量門檻。若改用原始全檔中完整落在 B 段的有效框，單聲 M90 為 17.75，追蹤率為 6.1%，HER₁₂ 為 29.5%。若將同一來源的五秒檔先取中位數，再讓來源等權，烏鴉 M90 仍為 16，公雞為 3.5。觀察結果為描述性比較。</p>
+<p><strong>基頻</strong>　搜尋 150–1,000 Hz。ACF 以重疊樣本正規化，取達最高局部峰 90% 的第一個峰，再以拋物線插值。YIN 實作採固定比較長度 N − 295、累積平均正規化差分、首個低於 0.10 的局部谷值與插值，無後續跨框修正。512 點窗僅餘 217 個比較樣本，短窗結果應保守解讀。</p>
+<p><strong>諧波</strong>　HER<sub>K</sub> = 諧波附近頻帶聯集的功率 ÷ 80–10,000 Hz 功率。中心頻率取離 k × f₀ 最近的 FFT 格，左右各 2 格，每格 21.53 Hz，超出分析頻段的格排除。將左右範圍改為各 1 格或 3 格，烏鴉全部有效框的 HER₁₂ 中位數由 31.1% 改為 19.0% 或 41.5%。鄰近諧波、偏移梳狀頻帶及非週期能量仍可能碰巧重合。</p>
+<p><strong>重建</strong>　A1、A2 每框獨立選峰插值，A3、A4 使用 k × f₀，均以 Hann 加權最小平方法估計正弦與餘弦係數後重疊相加。S1、S2 分別以白噪音或積分基頻產生的連續脈衝激勵 24 階 LPC，H1 將 A4 加上由原音減 A4 的殘差估計出的 LPC 濾波噪音。所有需基頻的主模型即使在低可信框也使用候選值，沒有將未通過框當作靜音。能量門檻外不合成。A3、A4、S2 的結果同時受追蹤器限制。</p>
+<p><strong>指標</strong>　波形解釋率 = 1 − Σ(x − ŷ)² / Σx²，含整段靜音，主表保留模型自然輸出增益。相位沒有對齊時，誤差可能大於原音能量。LSD 將整段匹配 RMS 後，對同一批有效框的各頻格功率取 dB 差，逐框求均方根再平均。兩者均以原框頻帶峰值下 70 dB 為下限。微弱頻格也等權，因此稀疏正弦波模型容易受罰。包絡誤差先做 11 格功率移動平均，再各自設 −70 dB 下限，去掉整體增益差後算 dB 均方根。原始 LPC 誤差比較理論濾波器響應，重建包絡誤差比較真正合成後的音訊。</p>
+</details>
+</section>
+</main>
+<footer>
+<strong>資料與方法來源</strong>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4237024/">Mates 等人，2015，Bioacoustics</a>，參見 Call selection 與 Representation of calls as locally periodic signals。<br>
+<a href="https://doi.org/10.1121/1.1458024">de Cheveigné 與 Kawahara，2002，YIN</a>。<a href="https://doi.org/10.1098/rsos.171286">Muyshondt 等人，2017，公雞啼聲研究</a>。</p>
+<p>錄音來自專案內的 <a href="https://github.com/karolpiczak/ESC-50">ESC-50，Karol J. Piczak</a>。試聽包含切段、增益調整與模型重建，依<a href="https://github.com/karolpiczak/ESC-50/blob/master/LICENSE">資料集及逐檔授權</a>使用。原始錄音為 <a href="https://freesound.org/people/conleec/sounds/173865/">conleec 173865（CC0）</a>、<a href="https://freesound.org/people/inchadney/sounds/109231/">inchadney 109231</a>、<a href="https://freesound.org/people/soundbytez/sounds/108766/">soundbytez 108766</a>、<a href="https://freesound.org/people/soundmary/sounds/194930/">soundmary 194930</a>（後三筆為 CC BY）。</p>
+<a href="#top">回到開頭 ↑</a>
+</footer>
+</body></html>

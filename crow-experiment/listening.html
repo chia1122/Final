@@ -1,0 +1,231 @@
+<style>
+#crow-ear{--ink:#192d5a;--teal:#007c79;--muted:#4d607a;--line:#d8e1ed;font:inherit;line-height:1.55;color:var(--ink);background:#fff;width:100%;max-width:1050px;margin:1em auto;text-align:left;overflow-wrap:anywhere}
+#crow-ear *{box-sizing:border-box}
+#crow-ear button,#crow-ear select{font:inherit;color:var(--ink);background:#fff;border:1px solid #bbcadd;border-radius:7px;min-height:40px;padding:5px 13px;cursor:pointer;line-height:1.35;letter-spacing:normal;transition:background .12s}
+#crow-ear button:disabled{background:#f5f7fb;border-color:var(--line);color:#79869b;cursor:default}
+#crow-ear button:not(:disabled):hover{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+#crow-ear :focus-visible{outline:3px solid #e4a02b;outline-offset:2px}
+#crow-ear button[aria-pressed=true],#crow-ear button.ce-primary:enabled{background:var(--teal);border-color:var(--teal);color:#fff}
+#crow-ear .ce-bar,#crow-ear .ce-controls,#crow-ear .ce-footer{display:flex;gap:10px 15px;flex-wrap:wrap;align-items:center}
+#crow-ear .ce-bar{padding-bottom:12px}
+#crow-ear select{flex:1 1 220px;min-width:0;max-width:100%;font-weight:600}
+#crow-ear .ce-note{font-size:.9em;color:var(--muted);margin:7px 0}
+#crow-ear .ce-console{border-top:3px solid var(--teal);background:#f0f7f7;padding:14px 16px;border-radius:4px}
+#crow-ear .ce-console audio{display:block;width:100%;max-width:100%;height:45px;margin:8px 0}
+#crow-ear .ce-controls label{display:inline-flex;align-items:center;gap:5px;font-size:.9em;cursor:pointer}
+#crow-ear input{margin:0;accent-color:var(--teal);width:17px;height:17px}
+#crow-ear #ce-now{font-weight:700;flex:1 0 100px}
+#crow-ear #ce-error{color:#a1341c}
+#crow-ear .ce-item{display:grid;grid-template-columns:minmax(110px,1fr) minmax(270px,47%);gap:10px;align-items:center;padding:7px 10px;border-bottom:1px solid var(--line)}
+#crow-ear .ce-item.ce-current{background:#eff9f8;box-shadow:inset 3px 0 var(--teal)}
+#crow-ear .ce-item.ce-open{grid-template-columns:1fr}
+#crow-ear .ce-start{display:flex;gap:12px;align-items:center;min-width:0}
+#crow-ear .ce-start button{min-width:100px;font-weight:600}
+#crow-ear .ce-start span{font-size:.93em}
+#crow-ear .ce-scores{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#crow-ear .ce-scores button{padding:4px;font-weight:600;font-variant-numeric:tabular-nums}
+#crow-ear .ce-footer{margin:15px 0 6px}
+#crow-ear #ce-count{color:var(--teal);font-weight:600}
+#crow-ear [hidden]{display:none!important}
+@media(max-width:660px){
+ #crow-ear .ce-item{grid-template-columns:1fr;padding:9px 5px;gap:7px}
+ #crow-ear .ce-console{padding:11px 8px}
+ #crow-ear .ce-controls{gap:8px}
+ #crow-ear .ce-start{gap:8px}
+ #crow-ear .ce-item:not(.ce-open) .ce-start:has(span:empty) button{width:100%}
+ #crow-ear .ce-footer button{flex:1 1 auto}
+}
+</style>
+<div id="crow-ear" role="region" aria-label="錄音與合成版本試聽">
+ <div class="ce-bar">
+  <label for="ce-set"><strong>選擇錄音</strong></label>
+  <select id="ce-set"></select>
+  <span id="ce-count" role="status"></span>
+ </div>
+ <div class="ce-console">
+  <div class="ce-controls">
+   <button type="button" id="ce-ref">▶ 原音</button>
+   <button type="button" id="ce-stop">停止</button>
+   <span id="ce-now" aria-live="polite"></span>
+  </div>
+  <audio id="ce-audio" controls preload="metadata" aria-label="播放選取的音檔"></audio>
+  <div class="ce-controls">
+   <label><input type="checkbox" id="ce-loop">循環播放</label>
+   <label><input type="checkbox" id="ce-sync">切換版本時接續目前位置</label>
+  </div>
+  <div id="ce-error" role="alert"></div>
+ </div>
+ <div class="ce-note" id="ce-tip"></div>
+ <div id="ce-list"></div>
+ <div class="ce-footer">
+  <button type="button" id="ce-show"></button>
+  <button type="button" class="ce-primary" id="ce-save" disabled>匯出盲聽 CSV</button>
+ </div>
+ <div class="ce-note" id="ce-hint"></div>
+ <div class="ce-note">評分只保留在本頁，重新整理或關閉前請匯出。CSV 僅收錄已完成的盲聽組別，匯出時會列出方法。</div>
+ <noscript>請用可執行 JavaScript 的瀏覽器開啟本頁，以播放音檔並評分。</noscript>
+</div>
+<script>
+(() => {
+  'use strict';
+  const root = document.getElementById('crow-ear');
+  const el = name => root.querySelector('#ce-' + name);
+  const audio = el('audio'), menu = el('set'), reveal = el('show'), save = el('save');
+  const method = {
+    Original:'原音', A1:'自由選峰 5 個', A2:'自由選峰 10 個',
+    A3:'時變基頻與前 5 個諧波', A4:'時變基頻與前 10 個諧波',
+    S1:'白噪音與 24 階 LPC', S2:'週期脈衝與 24 階 LPC', H1:'諧波與濾波噪音'
+  };
+  const keys = Object.keys(method).slice(1);
+  function shuffled() {
+    const a = keys.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  const trials = LISTEN.map((sample, i) => {
+    const option = document.createElement('option');
+    option.textContent = (i+1) + '　' + sample.label;
+    option.value = i;
+    menu.append(option);
+    return {sample, order:shuffled(), scores:{}, heard:new Set(), open:false, revealed:false};
+  });
+  const count = t => Object.keys(t.scores).length;
+  const done = t => !t.open && count(t) === keys.length;
+  let trial, current, revision = 0, rows = [];
+  const name = key => key === 'Original' ? '原音' : trial.revealed ? key + '　' + method[key]
+                                                      : '樣本 ' + (trial.order.indexOf(key) + 1);
+  function update() {
+    const ready = done(trial);
+    el('count').textContent = trial.open ? '公開試聽' : ready ? '已完成盲聽' : '已評 ' + count(trial) + ' / 7';
+    el('tip').textContent = trial.open ? '公開試聽不記分。點選任一方法即可與原音比較。'
+      : trial.revealed ? '已對照方法，盲聽分數已鎖定。'
+      : '請先調低音量。聽過原音和該樣本後，依相似程度評分。1 分代表非常不像，5 分代表非常像。每組順序隨機。';
+    el('now').textContent = '已選取　' + name(current);
+    el('ref').setAttribute('aria-pressed', String(current === 'Original'));
+    for (const {key, row, play, scores} of rows) {
+      const active = key === current;
+      row.classList.toggle('ce-current', active);
+      play.setAttribute('aria-pressed', String(active));
+      scores.forEach((b,j) => {
+        b.disabled = trial.revealed || !trial.heard.has('Original') || !trial.heard.has(key);
+        b.setAttribute('aria-pressed', String(trial.scores[key] === j+1));
+      });
+    }
+    reveal.hidden = trial.revealed;
+    reveal.textContent = ready ? '揭曉本組方法' : '直接顯示方法，不參加本組盲聽';
+    const n = trials.filter(done).length;
+    save.disabled = !n;
+    save.textContent = '匯出盲聽 CSV（' + n + ' 組）';
+    el('hint').textContent = trial.revealed ? '可從上方選單切換錄音。' : ready ?
+      '揭曉或匯出後，本組分數將鎖定。' : '公開方法後，本組無法再盲評。其他錄音的評分會保留。';
+  }
+  function select(key, play) {
+    const pos = play && current !== key && el('sync').checked && !audio.paused &&
+                audio.duration - audio.currentTime > 0.1 ? audio.currentTime : 0;
+    const version = ++revision;
+    audio.pause();
+    el('error').textContent = '';
+    if (key !== current) {
+      current = key;
+      audio.src = trial.sample.clips[key];
+    }
+    audio.currentTime = pos;
+    update();
+    if (play) audio.play().catch(e => {
+      if (version === revision && e.name !== 'AbortError')
+        el('error').textContent = '未能播放，請下載完整 HTML 並使用瀏覽器開啟。';
+    });
+  }
+  function render() {
+    const container = el('list');
+    container.replaceChildren();
+    rows = (trial.open ? keys : trial.order).map((key,i) => {
+      const row = document.createElement('div');
+      row.className = 'ce-item' + (trial.open ? ' ce-open' : '');
+      const start = document.createElement('div');
+      start.className = 'ce-start';
+      const play = document.createElement('button');
+      play.type = 'button';
+      play.textContent = '▶ ' + (trial.open ? key : '樣本 ' + (i+1));
+      play.setAttribute('aria-label','播放' + name(key));
+      play.onclick = () => select(key,true);
+      const desc = document.createElement('span');
+      if (trial.revealed) desc.textContent = (trial.open ? '' : key + '　') + method[key];
+      start.append(play,desc);
+      row.append(start);
+      const scores = [];
+      if (!trial.open) {
+        const rating = document.createElement('div');
+        rating.className = 'ce-scores';
+        rating.setAttribute('role','group');
+        rating.setAttribute('aria-label','樣本 ' + (i+1) + ' 的相似程度');
+        for (let v = 1; v <= 5; v++) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.textContent = String(v);
+          b.setAttribute('aria-label','樣本 ' + (i+1) + ' 評 ' + v + ' 分');
+          b.onclick = () => { if (!b.disabled && !trial.revealed) { trial.scores[key] = v; update(); } };
+          rating.append(b);
+          scores.push(b);
+        }
+        row.append(rating);
+      }
+      container.append(row);
+      return {key, row, play, scores};
+    });
+    update();
+  }
+  function stop() { ++revision; audio.pause(); audio.currentTime = 0; }
+  function switchSet() {
+    trial = trials[menu.selectedIndex];
+    current = null;
+    rows = [];
+    select('Original',false);
+    render();
+  }
+  menu.onchange = switchSet;
+  el('ref').onclick = () => select('Original',true);
+  el('stop').onclick = stop;
+  el('loop').onchange = () => { audio.loop = el('loop').checked; };
+  audio.onplaying = () => { if (!audio.paused) {trial.heard.add(current); update();} };
+  audio.onerror = () => { el('error').textContent = '音訊載入失敗，請改用瀏覽器開啟完整的 HTML 檔。'; };
+  reveal.onclick = () => {
+    if (!done(trial)) {
+      if (count(trial) && !window.confirm('公開本組方法會清除本組未完成的分數，確定繼續嗎？')) return;
+      trial.open = true;
+      trial.scores = {};
+    }
+    trial.revealed = true;
+    stop();
+    current = null;
+    select('Original',false);
+    render();
+  };
+  save.onclick = () => {
+    const output = [['set_index','file','label','sample_index','method','similarity_1_to_5','mode']];
+    trials.forEach((t,i) => {
+      if (!done(t)) return;
+      t.revealed = true;
+      t.order.forEach((k,j) => output.push([i+1,t.sample.file,t.sample.label,j+1,k,t.scores[k],'blind']));
+    });
+    if (output.length === 1) return;
+    const quote = value => '"' + String(value).replace(/"/g,'""') + '"';
+    const csv = '\uFEFF' + output.map(r => r.map(quote).join(',')).join('\r\n') + '\r\n';
+    const url = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
+    const link = document.createElement('a');
+    link.download = 'ASAS_crow_blind.csv';
+    link.href = url;
+    root.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url),30000);
+    render();
+  };
+  menu.selectedIndex = 0;
+  audio.loop = el('loop').checked;
+  switchSet();
+})();
+</script>

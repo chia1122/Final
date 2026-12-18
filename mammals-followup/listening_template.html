@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>四種動物叫聲盲聽｜ASAS</title>
+<style>
+:root{--ink:#162d4b;--teal:#00766e;--deep:#005c58;--muted:#526783;--line:#d7e0ed;--wash:#eef8f6;--gold:#df9a27}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#fff;font:16px/1.6 "Segoe UI","Microsoft JhengHei","Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+body:before{display:block;content:"";height:5px;background:linear-gradient(90deg,#193765 0 58%,#007c79 58% 91%,#df9a27 91%)}
+[hidden]{display:none!important}
+main{width:min(900px,92%);margin:clamp(15px,3.4vh,36px) auto 28px}
+h1,h2,h3,p{margin:0;line-height:1.4}
+h1{font-size:clamp(24px,3.2vw,32px);letter-spacing:-.02em}
+h2{font-size:21px}h3{font-size:17px}
+button,input{font:inherit;color:inherit;accent-color:var(--teal);margin:0}
+button{min-height:42px;background:#fff;border:1px solid #bbcadd;border-radius:7px;cursor:pointer;padding:6px 16px;font-weight:600;line-height:1.4;touch-action:manipulation}
+button:enabled:hover{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+button:disabled{color:#77869b;background:#f5f7fb;border-color:var(--line);cursor:default}
+button.primary:enabled,button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+button.primary:enabled:hover,button[aria-pressed=true]:hover{background:var(--deep)}
+button.link{padding-inline:0;color:var(--muted);border:none;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+button.link:hover{color:var(--teal);box-shadow:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.bar,.tools,.transport,.footer,.bottom,.scorehead{display:flex;align-items:center;gap:8px 16px}
+.bar,.footer,.scorehead,.bottom{justify-content:space-between}
+.progress{min-width:142px;text-align:right;font-size:14px;font-weight:700;color:var(--teal)}
+progress{display:block;appearance:none;width:100%;height:6px;border:none;border-radius:3px;margin-top:6px;background:#e5edf2;overflow:hidden}
+progress::-webkit-progress-bar{background:#e5edf2}progress::-webkit-progress-value{background:var(--teal)}progress::-moz-progress-bar{background:var(--teal)}
+.guide{margin:10px 0 15px;color:var(--muted);line-height:1.65;font-size:15px}
+.console{border-top:3px solid var(--teal);padding:12px 17px;background:var(--wash);border-radius:4px}
+.tools{justify-content:space-between;flex-wrap:wrap}
+.tools label{display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-size:14px}
+input[type=checkbox]{width:17px;height:17px}
+input[type=range]{min-width:0;cursor:pointer;height:30px}
+input:disabled{cursor:default}
+.transport{margin-top:8px;gap:10px}
+#volume{width:95px}#seek{flex:1;width:0}
+.play,.icon{display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.play{min-width:92px}.icon{padding:0;width:42px}
+.play svg,.icon svg{width:18px;height:18px;fill:currentColor;flex:none}
+#now{font-weight:700;min-width:7.4em}
+#clock{font-size:14px;white-space:nowrap;color:var(--muted)}
+#error,.warn{color:#973c22;font-size:14px}
+#error:not(:empty){margin-top:8px}
+.scorehead{margin:16px 0 4px}
+.scorehead b,.footer b{font-size:15px;color:var(--teal)}
+.scale{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);padding:0 0 9px;gap:3px;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:92px 76px minmax(0,1fr) 72px;gap:16px;align-items:center;padding:7px 9px;border-bottom:1px solid var(--line)}
+.row.active{background:var(--wash);box-shadow:inset 3px 0 var(--teal)}
+.status{color:var(--muted);font-size:14px}
+.rated .status{color:var(--deep);font-weight:600}
+.rating{width:100%;height:40px!important}
+.row:not(.rated) .rating{appearance:none;background:transparent}
+.row:not(.rated) .rating::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:#c1d5db}
+.row:not(.rated) .rating::-moz-range-track{height:6px;border-radius:3px;background:#c1d5db}
+.row:not(.rated) .rating:disabled::-webkit-slider-runnable-track{background:#e3eaf1}
+.row:not(.rated) .rating:disabled::-moz-range-track{background:#e3eaf1}
+.row:not(.rated) .rating::-webkit-slider-thumb{appearance:none;width:16px;height:16px;margin-top:-5px;border-radius:50%;background:var(--teal);opacity:0}
+.row:not(.rated) .rating::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--teal);opacity:0}
+.row:not(.rated) .rating:focus-visible::-webkit-slider-thumb{opacity:.7}
+.row:not(.rated) .rating:focus-visible::-moz-range-thumb{opacity:.7}
+.row input[type=number]{width:100%;min-width:0;height:38px;text-align:center;background:white;border:1px solid #bac9d8;border-radius:5px;font-weight:700;color:var(--deep);padding:0 2px;appearance:textfield;-moz-appearance:textfield}
+.row input[type=number]::-webkit-inner-spin-button,.row input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.row input[type=number]:disabled{background:#f5f7fa;color:var(--muted);border-color:var(--line)}
+.row input:invalid{border-color:#ac4428;color:#ac4428}
+.footer{margin-top:14px}
+.footer span{font-size:14px;color:var(--muted);text-align:center}
+.bottom,.note{font-size:14px;color:var(--muted)}
+.bottom{margin-top:6px}
+.bottom button{flex:none}
+.results h2{margin-top:8px}.results .tools{margin:16px 0 18px}
+.results h3{margin:22px 0 8px}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:8px 10px}
+th:first-child,td:first-child{text-align:left}
+thead{background:#edf3fa;color:#26456d}
+.results .reference{color:var(--deep);background:var(--wash)}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;padding:10px 0;overflow-wrap:anywhere}
+.results .play{min-width:64px;padding:5px 9px}
+dialog{max-width:min(92%,410px);padding:24px;border:1px solid var(--line);border-radius:10px;color:inherit}
+dialog::backdrop{background:rgba(16,34,54,.45)}
+dialog p{margin:12px 0 20px;line-height:1.65}
+dialog .tools{justify-content:flex-end}
+@media(max-width:660px){
+ main{width:94%}.progress{min-width:98px;font-size:13px}
+ h1{font-size:22px}.bar{gap:6px}.guide{font-size:14px;margin:7px 0 12px}
+ .console{padding:9px 10px}.tools{gap:7px 10px}.tools label{font-size:13px}
+ .transport{flex-wrap:wrap;gap:3px 9px}.transport .icon{min-height:36px;width:36px}
+ #now{font-size:14px;min-width:6.7em}#clock{margin-left:auto;font-size:13px}
+ #seek{order:4;flex:1 0 100%;height:23px}#volume{width:75px}
+ .scorehead{margin-top:12px}h2{font-size:18px}
+ .scorehead b,.footer b{font-size:14px}
+ .scale{font-size:12px;padding-bottom:6px}
+ .row{grid-template-columns:64px 48px minmax(0,1fr) 53px;gap:8px;padding:6px 3px}
+ .row .play{min-width:0;gap:6px;padding-inline:5px}
+ .row input[type=number]{height:36px}.status{font-size:13px}
+ .footer{gap:6px;margin-top:10px;flex-wrap:wrap}.footer span{order:3;flex:1 0 100%;font-size:13px}
+ .bottom,.bottom .link,.note{font-size:13px}
+ .bottom{gap:10px}.results table{font-size:13px}.results td,.results th{padding:7px 3px}
+ .results .play{font-size:14px}.results .tools{gap:10px}
+}
+@media(max-width:410px){
+ .scale span{display:flex;flex-direction:column;text-align:center}.scale span:first-child{text-align:left}.scale span:last-child{text-align:right}
+ .tools .vol{flex:1 0 100%}#volume{flex:1;height:22px}
+ .row{grid-template-columns:57px 42px minmax(0,1fr) 46px;gap:6px}
+ .bar{flex-wrap:wrap}.bar .progress{flex-grow:1}.status{font-size:12px}
+}
+</style>
+</head>
+<body>
+<main>
+ <header class="bar">
+  <h1>四種動物叫聲盲聽</h1>
+  <div class="progress"><span id="question"></span><progress id="overall" value="0" max="48" aria-label="總評分進度"></progress></div>
+ </header>
+ <noscript>請先下載完整 HTML，再使用已啟用 JavaScript 的瀏覽器開啟。</noscript>
+ <section id="test" hidden>
+  <p class="guide">先調低音量並戴上耳機。每題先聽原音，再逐一聽 A–F，依相似度評分。可重聽、給同分，全部評完才揭曉方法。</p>
+  <div class="console">
+   <div class="tools">
+    <button type="button" class="play primary" id="original">播放原音</button>
+    <label><input type="checkbox" id="loop">循環播放</label>
+    <label title="切換時接續目前的播放位置"><input type="checkbox" id="sync">接續切換</label>
+    <label class="vol">音量<input type="range" id="volume" min="1" max="100" value="50" aria-label="播放音量"><span id="level">50%</span></label>
+   </div>
+   <div class="transport">
+    <button type="button" class="icon" id="toggle" aria-label="播放"></button>
+    <button type="button" class="icon" id="restart" aria-label="從頭重聽" title="從頭重聽"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h3v16H4zm16 0v16L8 12z"/></svg></button>
+    <span id="now" role="status">原音</span>
+    <input type="range" id="seek" aria-label="播放位置（秒）" min="0" max="5" value="0" step=".01">
+    <span id="clock">0.00 / 5.00 秒</span>
+   </div>
+  </div>
+  <div class="scorehead"><h2 id="heading" tabindex="-1">與原音的相似度</h2><b id="rated" role="status"></b></div>
+  <div class="scale" id="scale">
+   <span><b>0</b> 完全不同</span><span><b>25</b> 少部分相似</span><span><b>50</b> 一半相似</span><span><b>75</b> 大致相似</span><span><b>100</b> 聽不出差異</span>
+  </div>
+  <div id="list"></div>
+  <div class="footer">
+   <button type="button" id="prev">上一題</button>
+   <span id="hint" role="status"></span>
+   <button type="button" class="primary" id="next" disabled>下一題</button>
+  </div>
+ </section>
+ <section class="results" id="results" hidden>
+  <h2 tabindex="-1" id="done">評分已完成</h2>
+  <div class="tools"><p class="note">以下僅呈現本次個人評分。分數已鎖定，可展開各題對照方法並重聽。</p>
+   <button type="button" class="primary" id="download">匯出盲聽 CSV</button>
+  </div>
+  <div id="summary"></div>
+  <h3>各題評分與方法</h3>
+  <div id="details"></div>
+ </section>
+ <div id="error" role="alert"></div>
+ <div class="bottom"><span id="saved" role="status"></span><button type="button" class="link" id="reset" hidden>重新開始</button></div>
+ <dialog id="confirm" aria-labelledby="confirmTitle">
+  <h2 id="confirmTitle"></h2><p id="confirmBody"></p>
+  <div class="tools"><button id="cancel" type="button" autofocus>取消</button><button id="accept" type="button" class="primary">確認</button></div>
+ </dialog>
+</main>
+<script id="stimuli" type="application/json">__STIMULI_JSON__</script>
+<script>
+(() => {
+ 'use strict';
+ const el = id => document.getElementById(id);
+ const methods = {A8:'自由八峰加法',N24:'白噪聲 LPC',P24:'脈衝 LPC',H12:'十二諧波加法',HY:'八峰加法＋殘差噪聲 LPC',ref:'隱藏原音'};
+ const animals = {cat:'貓',dog:'狗',pig:'豬',sheep:'羊'};
+ const keys = Object.keys(methods), labels = 'ABCDEF';
+ const fail = text => { el('error').textContent = text; };
+ let samples;
+ try {
+   samples = JSON.parse(el('stimuli').textContent);
+   if (!samples.length || new Set(samples.map(s=>s.id)).size !== samples.length ||
+       samples.some(s=>!s.file || !s.id || !animals[s.group] || keys.some(k=>!s.audio[k].startsWith('data:audio/')))) throw Error();
+ } catch {
+   fail('找不到完整音訊，請下載完整的盲聽 HTML 檔，再用瀏覽器開啟。');
+   return;
+ }
+ const byId = new Map(samples.map(s=>[s.id,s]));
+ const total = samples.length * keys.length;
+ el('overall').max = total;
+ const shuffled = source => {
+   const a = source.slice();
+   for(let i=a.length-1;i>0;i--){
+     const j=Math.floor(Math.random()*(i+1));
+     [a[i],a[j]]=[a[j],a[i]];
+   }
+   return a;
+ };
+ const validScore = x => Number.isInteger(x) && x>=0 && x<=100;
+ const count = t => t.scores.filter(validScore).length;
+ const complete = t => count(t)===keys.length;
+ const storageKey='ASAS/mammals/blind/v1/'+samples.map(s=>s.id+'-'+s.file).join('/');
+ function fresh(){
+   return {
+     session:Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join(''),
+     started:new Date().toISOString(),finished:'',pos:0,volume:50,
+     trials:shuffled(samples).map(s=>({id:s.id,order:shuffled(keys),scores:keys.map(()=>null),plays:Array(keys.length+1).fill(0)}))
+   };
+ }
+ function restore(){
+   try{
+     const v=JSON.parse(localStorage.getItem(storageKey));
+     if(!v || !v.session || !v.started || v.trials.length!==samples.length ||
+         !Number.isInteger(v.pos) || !v.trials[v.pos] || new Set(v.trials.map(t=>t.id)).size!==samples.length ||
+         v.trials.some(t=>!byId.has(t.id) || t.order.length!==keys.length || !keys.every(k=>t.order.includes(k)) ||
+          t.plays.length!==keys.length+1 || t.plays.some(p=>!Number.isInteger(p)||p<0) ||
+          t.scores.length!==keys.length || t.scores.some((x,j)=> x!==null && (!validScore(x)||!t.plays[0]||!t.plays[j+1]))) ||
+         (v.finished && !v.trials.every(complete))) return null;
+     return v;
+   }catch{return null}
+ }
+ let state=restore()||fresh();
+ function save(){
+   try{
+     localStorage.setItem(storageKey,JSON.stringify(state));
+     el('saved').textContent=state.finished?'本機已保存結果。請匯出 CSV 留存。':'進度自動儲存在此瀏覽器，不會上傳。';
+     el('saved').className='';
+   }catch{
+     el('saved').textContent='無法儲存本機進度。請勿關閉此頁，完成後請匯出 CSV。';
+     el('saved').className='warn';
+   }
+ }
+ const playIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5 20 12 6 20.5Z"/></svg>';
+ const pauseIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>';
+ const playingText=(button,active,name)=>{
+   button.innerHTML=(active?pauseIcon:playIcon)+'<span>'+name+'</span>';
+   button.setAttribute('aria-pressed',String(active));
+   button.setAttribute('aria-label',(active?'暫停':'播放')+name);
+ };
+ let current=null, rows=[], trial, slot=0, tick=0, isPlaying=false;
+ function resetPlayer(){
+   if(current){
+     current.onplaying=current.onpause=current.ontimeupdate=current.onended=current.onerror=null;
+     current.pause();
+     current.removeAttribute('src');
+     current.load();
+   }
+   current=null; isPlaying=false;
+   cancelAnimationFrame(tick);
+   fail('');
+ }
+ function updateTime(){
+   const position=current?.currentTime||0;
+   const length=Number.isFinite(current?.duration)?current.duration:5;
+   el('seek').max=length;
+   el('seek').value=position;
+   el('clock').textContent=position.toFixed(2)+' / '+length.toFixed(2)+' 秒';
+ }
+ function paint(){
+   updateTime();
+   if(current && !current.paused) tick=requestAnimationFrame(paint);
+ }
+ function updatePlayer(){
+   if(state.finished)return;
+   const name=slot?labels[slot-1]:'原音';
+   el('now').textContent=name+(isPlaying?' 播放中':current?.ended?' 已播放':current?' 已暫停':'');
+   const ctrl=el('toggle');
+   ctrl.innerHTML=isPlaying?pauseIcon:playIcon;
+   ctrl.title=isPlaying?'暫停':'播放';
+   ctrl.setAttribute('aria-label',ctrl.title+name);
+   playingText(el('original'),slot===0&&isPlaying,'原音');
+   rows.forEach((r,i)=>{
+     playingText(r.play,slot===i+1&&isPlaying,labels[i]);
+     r.row.classList.toggle('active',slot===i+1);
+   });
+   updateTime();
+ }
+ function playFailed(a){
+   if(current!==a)return;
+   resetPlayer();
+   fail('播放失敗，請重新按播放，或下載完整 HTML 後用瀏覽器開啟。');
+   updatePlayer();
+ }
+ function start(a){
+   fail('');
+   a.play().catch(err=>{if(err.name!=='AbortError')playFailed(a)});
+ }
+ function listen(index,fromStart=false){
+   if(state.finished)return;
+   if(index===slot && current && !fromStart){
+     if(!current.paused)current.pause();
+     else start(current);
+     return;
+   }
+   const position=(!fromStart && el('sync').checked && isPlaying && current.duration-current.currentTime>.1)?current.currentTime:0;
+   resetPlayer();
+   slot=index;
+   const a=current=new Audio();
+   a.volume=state.volume/100;
+   a.loop=el('loop').checked;
+   const key=index?trial.order[index-1]:'ref';
+   a.src=byId.get(trial.id).audio[key];
+   if(position>0) a.currentTime=position;
+   a.onplaying=()=>{
+     if(current!==a || a.paused)return;
+     if(!isPlaying){trial.plays[index]++;save();}
+     isPlaying=true;
+     updatePlayer(); update();
+     cancelAnimationFrame(tick); paint();
+   };
+   a.onpause=a.onended=()=>{
+     if(current!==a)return;
+     isPlaying=false; cancelAnimationFrame(tick); updatePlayer();
+   };
+   a.onerror=()=>playFailed(a);
+   start(a);
+ }
+ el('original').onclick=()=>listen(0);
+ el('restart').onclick=()=>listen(slot,true);
+ el('toggle').onclick=()=>listen(slot);
+ el('loop').onchange=()=>{if(current)current.loop=el('loop').checked};
+ el('seek').oninput=()=>{
+   if(current && Number.isFinite(current.duration))current.currentTime=Number(el('seek').value);
+   updateTime();
+ };
+ el('volume').oninput=()=>{
+   state.volume=Number(el('volume').value);
+   el('level').textContent=state.volume+'%';
+   if(current)current.volume=state.volume/100;
+   save();
+ };
+ function update(){
+   const n=count(trial), last=state.pos===samples.length-1;
+   el('question').textContent='第 '+(state.pos+1)+' / '+samples.length+' 題';
+   el('overall').value=state.trials.reduce((n,t)=>n+count(t),0);
+   el('rated').textContent='已評 '+n+' / '+keys.length;
+   el('prev').disabled=state.pos===0;
+   el('next').disabled=!complete(trial) || (last && !state.trials.every(complete));
+   el('next').textContent=last?'完成並揭曉':'下一題';
+   el('seek').disabled=!current;
+   el('hint').textContent=!trial.plays[0]?'請先播放原音。':complete(trial)?
+     (last?'確認後將鎖定全部分數。':'本題已評完，可到下一題。'):'播放各樣本後，拖曳滑桿或輸入 0 到 100 的整數。';
+   rows.forEach(({row,play,status,slider,number},i)=>{
+     const heard=trial.plays[i+1]>0, rated=validScore(trial.scores[i]);
+     play.disabled=!trial.plays[0];
+     slider.disabled=number.disabled=!trial.plays[0]||!heard;
+     row.classList.toggle('rated',rated);
+     status.textContent=rated?'已評分':!heard?'未播放':number.validity.valid?'待評分':'請修正';
+     slider.setAttribute('aria-valuetext',rated?trial.scores[i]+' 分':'尚未評分');
+   });
+ }
+ function makeRow(key,i){
+   const row=document.createElement('div'), name=labels[i];
+   row.className='row';
+   row.innerHTML='<button type="button" class="play"></button><span class="status"></span>'+
+     '<input class="rating" type="range" min="0" max="100" step="1" aria-describedby="scale">'+
+     '<input type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="—">';
+   const [play,status,slider,number]=row.children;
+   play.onclick=()=>listen(i+1);
+   slider.setAttribute('aria-label',name+' 相似度');
+   number.setAttribute('aria-label',name+' 分數');
+   number.value=trial.scores[i]??'';
+   slider.value=trial.scores[i]??50;
+   function rate(value){
+     if(state.finished || slider.disabled)return;
+     trial.scores[i]=validScore(value)?value:null;
+     save(); update();
+   }
+   slider.oninput=()=>{number.value=slider.value;rate(slider.valueAsNumber)};
+   slider.onpointerup=()=>{if(trial.scores[i]===null && !slider.disabled)slider.oninput()};
+   slider.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();slider.oninput()}};
+   number.oninput=()=>{slider.value=validScore(number.valueAsNumber)?number.value:50;rate(number.valueAsNumber)};
+   el('list').append(row);
+   return {row,play,status,slider,number};
+ }
+ function showTrial(){
+   resetPlayer();
+   el('test').hidden=false;el('results').hidden=true;
+   el('summary').replaceChildren();el('details').replaceChildren();
+   trial=state.trials[state.pos];slot=0;
+   el('list').replaceChildren();
+   rows=trial.order.map(makeRow);
+   el('volume').value=state.volume;
+   el('level').textContent=state.volume+'%';
+   update();updatePlayer();save();
+ }
+ function confirmAction(title,body,cta,action){
+   const modal=el('confirm');
+   if(current)current.pause();
+   el('confirmTitle').textContent=title;el('confirmBody').textContent=body;
+   el('accept').textContent=cta;
+   el('cancel').onclick=()=>modal.close();
+   el('accept').onclick=()=>{modal.close();action()};
+   modal.showModal();
+ }
+ el('prev').onclick=()=>{if(state.pos>0){state.pos--;showTrial();window.scrollTo(0,0)}};
+ el('next').onclick=()=>{
+   if(!complete(trial))return;
+   if(state.pos<samples.length-1){state.pos++;showTrial();window.scrollTo(0,0)}
+   else if(state.trials.every(complete))confirmAction('要揭曉合成方法嗎？','本次 '+total+' 筆分數將鎖定，之後仍可重聽與匯出 CSV。','鎖定並揭曉',()=>{
+     state.finished=new Date().toISOString();save();showResults();window.scrollTo(0,0);
+   });
+ };
+ el('reset').onclick=()=>confirmAction('要重新開始嗎？','這會清除本次評分，並重新隨機安排題序與樣本代號。若已完成，請先匯出 CSV。','清除並重測',()=>{
+   state=fresh();el('loop').checked=el('sync').checked=false;showTrial();window.scrollTo(0,0);
+ });
+ function showResults(){
+   if(!state.finished || !state.trials.every(complete))return;
+   resetPlayer();
+   el('test').hidden=true;el('results').hidden=false;
+   el('overall').value=total;el('question').textContent='已完成 '+total+' 筆評分';
+   const average=(k,g)=>{
+     const t=state.trials.filter(t=>!g||byId.get(t.id).group===g);
+     return t.length?(t.reduce((sum,t)=>sum+t.scores[t.order.indexOf(k)],0)/t.length).toFixed(1):'—';
+   };
+   const groups=Object.keys(animals);
+   el('summary').innerHTML='<table><thead><tr><th>方法</th>'+groups.map(g=>'<th>'+animals[g]+'</th>').join('')+'<th>平均</th></tr></thead><tbody>'+
+     keys.map(k=>'<tr class="'+(k==='ref'?'reference':'')+'"><th scope="row">'+methods[k]+'</th>'+
+      [...groups,null].map(g=>'<td>'+average(k,g)+'</td>').join('')+'</tr>').join('')+
+     '</tbody></table><p class="note">各欄為相似度平均分數，滿分 100。隱藏原音與參考音完全相同，用於檢查評分一致性。</p>';
+   el('details').replaceChildren();
+   let lastButton=null;
+   state.trials.forEach((t,i)=>{
+     const s=byId.get(t.id), detail=document.createElement('details');
+     const title=document.createElement('summary');
+     title.textContent='第 '+(i+1)+' 題　'+animals[s.group]+'　'+s.file;
+     const table=document.createElement('table');
+     table.innerHTML='<thead><tr><th>樣本</th><th>合成方法</th><th>相似度</th></tr></thead>';
+     const body=table.createTBody();
+     t.order.forEach((k,j)=>{
+       const r=body.insertRow(), btn=document.createElement('button');
+       btn.className='play';btn.type='button';playingText(btn,false,labels[j]);
+       btn.onclick=()=>{
+         if(lastButton===btn && current && !current.paused){current.pause();return}
+         if(lastButton)playingText(lastButton,false,lastButton.dataset.label);
+         resetPlayer();lastButton=btn;
+         const a=current=new Audio(s.audio[k]);
+         a.volume=state.volume/100;
+         a.onplaying=()=>playingText(btn,true,labels[j]);
+         a.onpause=a.onended=()=>playingText(btn,false,labels[j]);
+         a.onerror=()=>{playingText(btn,false,labels[j]);playFailed(a)};
+         start(a);
+       };
+       btn.dataset.label=labels[j];
+       r.insertCell().append(btn);r.insertCell().textContent=methods[k];r.insertCell().textContent=t.scores[j];
+     });
+     detail.append(title,table);el('details').append(detail);
+   });
+ }
+ el('download').onclick=()=>{
+   if(!state.finished || !state.trials.every(complete))return;
+   const csv=[['session','trial','id','group','file','label','model','score','plays','ref_plays','started_utc','finished_utc']];
+   state.trials.forEach((t,i)=>{
+     const s=byId.get(t.id);
+     t.order.forEach((k,j)=>csv.push([state.session,i+1,t.id,s.group,s.file,labels[j],k,t.scores[j],t.plays[j+1],t.plays[0],state.started,state.finished]));
+   });
+   const quote=v=>'"'+String(v).replace(/"/g,'""')+'"';
+   const text='\uFEFF'+csv.map(row=>row.map(quote).join(',')).join('\r\n')+'\r\n';
+   const url=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));
+   const a=document.createElement('a');
+   a.download='ASAS_mammals_blind_'+state.session+'.csv';a.href=url;
+   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+ };
+ el('reset').hidden=false;
+ if(state.finished){save();showResults()}else showTrial();
+})();
+</script>
+</body>
+</html>

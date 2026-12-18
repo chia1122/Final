@@ -1,0 +1,11 @@
+﻿group,metric,n,spearman_M90
+crow,acf_2048,40,-0.32277201508
+crow,her12_all,40,-0.018705682792
+crow,acf2048_diff_Hz,29,-0.094262962172
+crow,fit_A2,40,-0.081590616401
+crow,fit_A4,40,0.053579091416
+rooster,acf_2048,40,-0.86099059381
+rooster,her12_all,40,-0.89254472529
+rooster,acf2048_diff_Hz,40,0.34909134022
+rooster,fit_A2,40,-0.87733791494
+rooster,fit_A4,40,-0.84369284703

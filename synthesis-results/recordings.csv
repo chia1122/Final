@@ -1,0 +1,43 @@
+Group,File,ActiveFrames,M90,LPC_Error_dB,Prediction,Evidence,M_limit,Error_limit_dB,Path
+bird,3-156581-A-14.wav,427,24,3.35612029364081,Subtractive,One meets threshold,8,4,C:\Users\Chia\Desktop\BIIC\ASAS\Final\ASAS_Final_Project_SoundFile\我覺得不錯的\bird\3-156581-A-14.wav
+bird,3-156581-B-14.wav,427,35,2.97263759298667,Subtractive,One meets threshold,8,4,C:\Users\Chia\Desktop\BIIC\ASAS\Final\ASAS_Final_Project_SoundFile\我覺得不錯的\bird\3-156581-B-14.wav
+bird,4-187769-A-14.wav,427,15,2.1366831611528,Subtractive,One meets threshold,8,4,C:\Users\Chia\Desktop\BIIC\ASAS\Final\ASAS_Final_Project_SoundFile\我覺得不錯的\bird\4-187769-A-14.wav
+bird,4-187769-B-14.wav,427,16,2.55329243884571,Subtractive,One meets threshold,8,4,C:\Users\Chia\Desktop\BIIC\ASAS\Final\ASAS_Final_Project_SoundFile\我覺得不錯的\bird\4-187769-B-14.wav
+cat,1-56380-A-5.wav,240,4,9.84006996346376,Additive,One meets threshold,8,4,C:\Users\Chia\Desktop\BIIC\ASAS\Final\ASAS_Final_Project_SoundFile\我覺得不錯的\cat\1-56380-A-5.wav
+cat,1-56380-B-5.wav,204,6,8.30725126794368,Additive,One meets threshold,8,4,C:\Users\Chia\Desktop\BIIC\ASAS\Final\ASAS_Final_Project_SoundFile\我覺得不錯的\cat\1-56380-B-5.wav
+cat,2-82274-A-5.wav,346,8,2.14759683590243,Subtractive,Both plausible,8,4,C:\Users\Chia\Desktop\BIIC\ASAS\Final\ASAS_Final_Project_SoundFile\我覺得不錯的\cat\2-82274-A-5.wav
+cow,1-58277-A-3.wav,179,5,3.82958295026151,Additive,Both plausible,8,4,C:\Users\Chia\Desktop\BIIC\ASAS\Final\ASAS_Final_Project_SoundFile\我覺得不錯的\cow\1-58277-A-3.wav
+cow,3-126358-B-3.wav,427,5,2.5959178023636,Additive,Both plausible,8,4,C:\Users\Chia\Desktop\BIIC\ASAS\Final\ASAS_Final_Project_SoundFile\我覺得不錯的\cow\3-126358-B-3.wav
+cow,3-163727-A-3.wav,170,4,3.05932214492865,Additive,Both plausible,8,4,C:\Users\Chia\Desktop\BIIC\ASAS\Final\ASAS_Final_Project_SoundFile\我覺得不錯的\cow\3-163727-A-3.wav
+cricket,1-59102-A-13.wav,427,20,2.34305346192307,Subtractive,One meets threshold,8,4,C:\Users\Chia\Desktop\BIIC\ASAS\Final\ASAS_Final_Project_SoundFile\我覺得不錯的\cricket\1-59102-A-13.wav
+cricket,4-171823-A-13.wav,427,8,3.33987978941187,Subtractive,Both plausible,8,4,C:\Users\Chia\Desktop\BIIC\ASAS\Final\ASAS_Final_Project_SoundFile\我覺得不錯的\cricket\4-171823-A-13.wav
+cricket,4-172143-A-13.wav,427,10,2.22577869133734,Subtractive,One meets threshold,8,4,C:\Users\Chia\Desktop\BIIC\ASAS\Final\ASAS_Final_Project_SoundFile\我覺得不錯的\cricket\4-172143-A-13.wav
+cricket,4-195707-A-13.wav,427,22,2.63091550743886,Subtractive,One meets threshold,8,4,C:\Users\Chia\Desktop\BIIC\ASAS\Final\ASAS_Final_Project_SoundFile\我覺得不錯的\cricket\4-195707-A-13.wav
+cricket,4-202749-A-13.wav,427,9,3.18876128026431,Subtractive,One meets threshold,8,4,C:\Users\Chia\Desktop\BIIC\ASAS\Final\ASAS_Final_Project_SoundFile\我覺得不錯的\cricket\4-202749-A-13.wav
+crow,1-96950-B-9.wav,252,10,4.41705610381638,Subtractive,Neither strong,8,4,C:\Users\Chia\Desktop\BIIC\ASAS\Final\ASAS_Final_Project_SoundFile\我覺得不錯的\crow\1-96950-B-9.wav
+crow,2-109231-C-9.wav,427,4,2.17668269915561,Additive,Both plausible,8,4,C:\Users\Chia\Desktop\BIIC\ASAS\Final\ASAS_Final_Project_SoundFile\我覺得不錯的\crow\2-109231-C-9.wav
+crow,4-188287-A-9.wav,144,10.5,4.08057159504458,Subtractive,Neither strong,8,4,C:\Users\Chia\Desktop\BIIC\ASAS\Final\ASAS_Final_Project_SoundFile\我覺得不錯的\crow\4-188287-A-9.wav
+dog,1-97392-A-0.wav,102,12,3.78494756856027,Subtractive,One meets threshold,8,4,C:\Users\Chia\Desktop\BIIC\ASAS\Final\ASAS_Final_Project_SoundFile\我覺得不錯的\dog\1-97392-A-0.wav
+dog,4-192236-A-0.wav,182,4,5.18874023479826,Additive,One meets threshold,8,4,C:\Users\Chia\Desktop\BIIC\ASAS\Final\ASAS_Final_Project_SoundFile\我覺得不錯的\dog\4-192236-A-0.wav
+dog,4-199261-A-0.wav,172,7,4.93115997519339,Additive,One meets threshold,8,4,C:\Users\Chia\Desktop\BIIC\ASAS\Final\ASAS_Final_Project_SoundFile\我覺得不錯的\dog\4-199261-A-0.wav
+frog,1-15689-A-4.wav,117,5,5.22487828814268,Additive,One meets threshold,8,4,C:\Users\Chia\Desktop\BIIC\ASAS\Final\ASAS_Final_Project_SoundFile\我覺得不錯的\frog\1-15689-A-4.wav
+frog,1-15689-B-4.wav,112,5,4.90954474875876,Additive,One meets threshold,8,4,C:\Users\Chia\Desktop\BIIC\ASAS\Final\ASAS_Final_Project_SoundFile\我覺得不錯的\frog\1-15689-B-4.wav
+frog,5-156026-A-4.wav,154,8,2.76310669072601,Subtractive,Both plausible,8,4,C:\Users\Chia\Desktop\BIIC\ASAS\Final\ASAS_Final_Project_SoundFile\我覺得不錯的\frog\5-156026-A-4.wav
+frog,5-237499-A-4.wav,376,15,2.21832085859042,Subtractive,One meets threshold,8,4,C:\Users\Chia\Desktop\BIIC\ASAS\Final\ASAS_Final_Project_SoundFile\我覺得不錯的\frog\5-237499-A-4.wav
+hen,1-18074-A-6.wav,130,7,2.95917062759495,Subtractive,Both plausible,8,4,C:\Users\Chia\Desktop\BIIC\ASAS\Final\ASAS_Final_Project_SoundFile\我覺得不錯的\hen\1-18074-A-6.wav
+hen,1-18074-B-6.wav,73,5,3.5909770590475,Additive,Both plausible,8,4,C:\Users\Chia\Desktop\BIIC\ASAS\Final\ASAS_Final_Project_SoundFile\我覺得不錯的\hen\1-18074-B-6.wav
+hen,3-187549-B-6.wav,204,10,3.97093681472423,Subtractive,One meets threshold,8,4,C:\Users\Chia\Desktop\BIIC\ASAS\Final\ASAS_Final_Project_SoundFile\我覺得不錯的\hen\3-187549-B-6.wav
+insects,1-7973-A-7.wav,186,28.5,2.40290885150576,Subtractive,One meets threshold,8,4,C:\Users\Chia\Desktop\BIIC\ASAS\Final\ASAS_Final_Project_SoundFile\我覺得不錯的\insects\1-7973-A-7.wav
+insects,2-81970-B-7.wav,427,4,2.58005215306289,Additive,Both plausible,8,4,C:\Users\Chia\Desktop\BIIC\ASAS\Final\ASAS_Final_Project_SoundFile\我覺得不錯的\insects\2-81970-B-7.wav
+insects,2-99955-B-7.wav,170,5,1.79121822549531,Subtractive,Both plausible,8,4,C:\Users\Chia\Desktop\BIIC\ASAS\Final\ASAS_Final_Project_SoundFile\我覺得不錯的\insects\2-99955-B-7.wav
+insects,5-198278-A-7.wav,427,24,2.08654856703081,Subtractive,One meets threshold,8,4,C:\Users\Chia\Desktop\BIIC\ASAS\Final\ASAS_Final_Project_SoundFile\我覺得不錯的\insects\5-198278-A-7.wav
+pig,1-260640-A-2.wav,427,25,3.1363306910612,Subtractive,One meets threshold,8,4,C:\Users\Chia\Desktop\BIIC\ASAS\Final\ASAS_Final_Project_SoundFile\我覺得不錯的\pig\1-260640-A-2.wav
+pig,1-260640-B-2.wav,403,26,2.71435819429978,Subtractive,One meets threshold,8,4,C:\Users\Chia\Desktop\BIIC\ASAS\Final\ASAS_Final_Project_SoundFile\我覺得不錯的\pig\1-260640-B-2.wav
+pig,2-158746-A-2.wav,405,7,2.89545273560406,Subtractive,Both plausible,8,4,C:\Users\Chia\Desktop\BIIC\ASAS\Final\ASAS_Final_Project_SoundFile\我覺得不錯的\pig\2-158746-A-2.wav
+pig,2-158746-B-2.wav,398,9,2.6807848968851,Subtractive,One meets threshold,8,4,C:\Users\Chia\Desktop\BIIC\ASAS\Final\ASAS_Final_Project_SoundFile\我覺得不錯的\pig\2-158746-B-2.wav
+rooster,4-164021-A-1.wav,244,7,7.11417462645369,Additive,One meets threshold,8,4,C:\Users\Chia\Desktop\BIIC\ASAS\Final\ASAS_Final_Project_SoundFile\我覺得不錯的\rooster\4-164021-A-1.wav
+rooster,4-164064-B-1.wav,143,15,7.88780104779346,Additive,Neither strong,8,4,C:\Users\Chia\Desktop\BIIC\ASAS\Final\ASAS_Final_Project_SoundFile\我覺得不錯的\rooster\4-164064-B-1.wav
+rooster,4-183487-A-1.wav,126,9,5.94838607447099,Additive,Neither strong,8,4,C:\Users\Chia\Desktop\BIIC\ASAS\Final\ASAS_Final_Project_SoundFile\我覺得不錯的\rooster\4-183487-A-1.wav
+sheep,2-119161-A-8.wav,172,13.5,4.98298792577414,Subtractive,Neither strong,8,4,C:\Users\Chia\Desktop\BIIC\ASAS\Final\ASAS_Final_Project_SoundFile\我覺得不錯的\sheep\2-119161-A-8.wav
+sheep,2-119161-B-8.wav,310,13,4.56589190157984,Subtractive,Neither strong,8,4,C:\Users\Chia\Desktop\BIIC\ASAS\Final\ASAS_Final_Project_SoundFile\我覺得不錯的\sheep\2-119161-B-8.wav
+sheep,2-119161-C-8.wav,172,17,3.99551752050637,Subtractive,One meets threshold,8,4,C:\Users\Chia\Desktop\BIIC\ASAS\Final\ASAS_Final_Project_SoundFile\我覺得不錯的\sheep\2-119161-C-8.wav

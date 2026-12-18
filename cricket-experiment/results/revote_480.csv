@@ -1,0 +1,481 @@
+﻿group,file,active_frames,old_m90,new_m90,lpc_error_db,old_m_limit,lpc_limit_db,old_prediction,old_evidence,fixed_prediction,new_m_limit,new_prediction,new_evidence,changed
+cat,1-34094-A-5.wav,385,4.0,4.0,6.00531813679655,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+cat,1-34094-B-5.wav,427,4.0,4.0,4.56976211200245,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+cat,1-47819-A-5.wav,427,19.0,17.0,1.87356673550134,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+cat,1-47819-B-5.wav,427,20.0,16.0,1.9605420234894,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+cat,1-47819-C-5.wav,427,19.0,16.0,1.94820254580295,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+cat,1-56380-A-5.wav,240,4.0,4.0,9.84006996346376,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+cat,1-56380-B-5.wav,204,6.0,5.0,8.30725126794368,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+cat,1-79113-A-5.wav,340,10.0,9.0,2.74280610714885,10.0,2.95543138325232,Subtractive,Both plausible,Additive,9.0,Subtractive,Both plausible,0
+cat,2-110010-A-5.wav,47,4.0,4.0,9.44737132952273,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+cat,2-110011-A-5.wav,114,3.0,3.0,6.42966800108144,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+cat,2-69131-A-5.wav,150,4.0,4.0,5.89535956904076,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+cat,2-69131-B-5.wav,322,4.0,4.0,5.55995843938437,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+cat,2-82274-A-5.wav,346,8.0,7.0,2.14759683590243,10.0,2.95543138325232,Subtractive,Both plausible,Additive,9.0,Subtractive,Both plausible,0
+cat,2-82274-B-5.wav,407,6.0,5.0,2.03506218305612,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+cat,2-83934-A-5.wav,427,9.0,8.0,2.19039123696438,10.0,2.95543138325232,Subtractive,Both plausible,Subtractive,9.0,Subtractive,Both plausible,0
+cat,2-83934-B-5.wav,427,4.0,4.0,2.13941589920958,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+cat,3-146964-A-5.wav,427,4.0,4.0,3.03364580488064,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+cat,3-146965-A-5.wav,400,3.0,3.0,2.87640910033058,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+cat,3-146972-A-5.wav,391,8.0,8.0,3.07914329082882,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+cat,3-95694-A-5.wav,122,5.0,5.0,5.10999871630916,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+cat,3-95695-A-5.wav,92,3.0,3.0,7.94117099264809,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+cat,3-95695-B-5.wav,145,4.0,4.0,6.25146087909453,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+cat,3-95697-A-5.wav,83,24.0,19.0,2.55776490510087,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+cat,3-95698-A-5.wav,71,9.0,7.0,5.60579533701624,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+cat,4-120160-A-5.wav,141,13.0,11.0,4.96339616549556,10.0,2.95543138325232,Additive,Neither strong,Additive,9.0,Additive,Neither strong,0
+cat,4-133047-A-5.wav,427,5.0,5.0,4.38886932084171,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+cat,4-133047-B-5.wav,366,17.0,13.0,2.53677033548106,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+cat,4-133047-C-5.wav,396,5.0,5.0,5.76949130599577,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+cat,4-149940-A-5.wav,418,3.0,3.0,3.08426595226662,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+cat,4-149940-B-5.wav,427,3.0,3.0,2.49273806238064,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+cat,4-161303-A-5.wav,157,2.0,2.0,11.2688507527121,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+cat,4-161303-B-5.wav,56,2.0,2.0,11.6461201303964,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+cat,5-169983-A-5.wav,427,4.0,3.0,2.09990884379134,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+cat,5-172299-A-5.wav,281,3.0,3.0,7.32709716980289,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+cat,5-172639-A-5.wav,241,3.0,3.0,8.55127035758929,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+cat,5-177614-A-5.wav,71,5.0,5.0,8.49073458144776,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+cat,5-214759-A-5.wav,125,2.0,2.0,11.3444916527837,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+cat,5-214759-B-5.wav,137,2.0,2.0,10.5258128561456,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+cat,5-256452-A-5.wav,69,2.0,2.0,8.4118913042104,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+cat,5-259169-A-5.wav,57,4.0,4.0,5.15140981198528,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+chirping_birds,1-100038-A-14.wav,427,34.0,29.0,3.41994776391342,10.0,2.95543138325232,Subtractive,Neither strong,Subtractive,9.0,Subtractive,Neither strong,0
+chirping_birds,1-34495-A-14.wav,427,37.0,28.0,2.46992995181741,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+chirping_birds,1-34497-A-14.wav,427,48.0,42.0,2.19921708293551,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+chirping_birds,1-38559-A-14.wav,427,15.0,13.0,2.71434669540416,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+chirping_birds,1-38560-A-14.wav,303,27.0,24.0,2.59447677759835,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+chirping_birds,1-46040-A-14.wav,427,47.0,43.0,2.54503331369049,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+chirping_birds,1-54918-A-14.wav,427,10.0,9.0,6.81341510220866,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+chirping_birds,1-54918-B-14.wav,427,13.0,13.0,5.89028620248614,10.0,2.95543138325232,Additive,Neither strong,Additive,9.0,Additive,Neither strong,0
+chirping_birds,2-108760-A-14.wav,427,10.0,10.0,2.81513901128434,10.0,2.95543138325232,Subtractive,Both plausible,Subtractive,9.0,Subtractive,One meets threshold,0
+chirping_birds,2-108760-B-14.wav,427,10.0,10.0,2.8181836941491,10.0,2.95543138325232,Subtractive,Both plausible,Subtractive,9.0,Subtractive,One meets threshold,0
+chirping_birds,2-108761-A-14.wav,427,10.0,9.0,2.13231394551885,10.0,2.95543138325232,Subtractive,Both plausible,Subtractive,9.0,Subtractive,Both plausible,0
+chirping_birds,2-122616-A-14.wav,264,14.0,13.0,4.79973093564171,10.0,2.95543138325232,Additive,Neither strong,Additive,9.0,Additive,Neither strong,0
+chirping_birds,2-72547-A-14.wav,268,19.0,15.0,4.41112164163216,10.0,2.95543138325232,Subtractive,Neither strong,Subtractive,9.0,Subtractive,Neither strong,0
+chirping_birds,2-72547-B-14.wav,410,27.0,22.0,2.19477227401318,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+chirping_birds,2-72547-C-14.wav,427,25.0,24.0,2.09732092066251,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+chirping_birds,2-72547-D-14.wav,367,9.0,9.0,2.37006526040419,10.0,2.95543138325232,Subtractive,Both plausible,Subtractive,9.0,Subtractive,Both plausible,0
+chirping_birds,3-155577-A-14.wav,427,35.0,28.0,2.59422076252299,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+chirping_birds,3-155578-A-14.wav,427,36.0,26.0,2.92330207842945,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+chirping_birds,3-155579-A-14.wav,427,28.0,18.0,2.71909166111602,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+chirping_birds,3-155583-A-14.wav,427,12.0,10.0,2.79094381566418,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+chirping_birds,3-155584-A-14.wav,427,10.0,8.0,2.92909084300205,10.0,2.95543138325232,Subtractive,Both plausible,Additive,9.0,Additive,Both plausible,1
+chirping_birds,3-156581-A-14.wav,427,24.0,19.0,3.35612029364081,10.0,2.95543138325232,Subtractive,Neither strong,Subtractive,9.0,Subtractive,Neither strong,0
+chirping_birds,3-156581-B-14.wav,427,35.0,31.0,2.97263759298667,10.0,2.95543138325232,Subtractive,Neither strong,Subtractive,9.0,Subtractive,Neither strong,0
+chirping_birds,3-181132-A-14.wav,427,15.0,12.0,2.12388754791256,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+chirping_birds,4-159609-A-14.wav,102,13.0,9.5,3.32672122575083,10.0,2.95543138325232,Subtractive,Neither strong,Additive,9.0,Additive,Neither strong,1
+chirping_birds,4-159609-B-14.wav,163,11.0,8.0,3.25289700377059,10.0,2.95543138325232,Additive,Neither strong,Additive,9.0,Additive,One meets threshold,0
+chirping_birds,4-182795-A-14.wav,427,18.0,14.0,2.37660638920239,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+chirping_birds,4-187769-A-14.wav,427,15.0,14.0,2.1366831611528,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+chirping_birds,4-187769-B-14.wav,427,16.0,13.0,2.55329243884571,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+chirping_birds,4-216211-A-14.wav,321,23.0,22.0,3.15951107169094,10.0,2.95543138325232,Subtractive,Neither strong,Subtractive,9.0,Subtractive,Neither strong,0
+chirping_birds,4-223125-A-14.wav,427,43.0,41.0,3.72721086858886,10.0,2.95543138325232,Subtractive,Neither strong,Subtractive,9.0,Subtractive,Neither strong,0
+chirping_birds,4-223127-A-14.wav,427,19.0,16.0,2.33028469054237,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+chirping_birds,5-242490-A-14.wav,427,15.0,13.0,2.62528925364579,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+chirping_birds,5-242491-A-14.wav,427,16.0,15.0,2.04738145436442,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+chirping_birds,5-243448-A-14.wav,376,49.0,40.0,3.01150506520199,10.0,2.95543138325232,Subtractive,Neither strong,Subtractive,9.0,Subtractive,Neither strong,0
+chirping_birds,5-243449-A-14.wav,127,31.0,6.0,4.78624492433354,10.0,2.95543138325232,Subtractive,Neither strong,Additive,9.0,Additive,One meets threshold,1
+chirping_birds,5-243450-A-14.wav,169,42.0,8.0,4.07880465037212,10.0,2.95543138325232,Subtractive,Neither strong,Additive,9.0,Additive,One meets threshold,1
+chirping_birds,5-243459-A-14.wav,413,13.0,11.0,4.00315605343521,10.0,2.95543138325232,Additive,Neither strong,Additive,9.0,Additive,Neither strong,0
+chirping_birds,5-243459-B-14.wav,408,14.0,13.0,4.69484113512726,10.0,2.95543138325232,Additive,Neither strong,Additive,9.0,Additive,Neither strong,0
+chirping_birds,5-257839-A-14.wav,427,12.0,11.0,4.02896952631466,10.0,2.95543138325232,Additive,Neither strong,Additive,9.0,Additive,Neither strong,0
+cow,1-16568-A-3.wav,128,3.0,3.0,4.2372880410735,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+cow,1-202111-A-3.wav,248,2.0,2.0,3.21036288222421,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+cow,1-58277-A-3.wav,179,5.0,5.0,3.82958295026151,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+cow,1-69422-A-3.wav,245,4.0,4.0,3.3847083178664,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+cow,1-69641-A-3.wav,278,16.5,15.0,2.88448638196245,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+cow,1-77160-A-3.wav,427,8.0,8.0,2.3913036818868,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Subtractive,Both plausible,1
+cow,1-77241-A-3.wav,323,6.0,6.0,2.28019650534436,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+cow,1-81269-A-3.wav,335,2.0,2.0,3.3824362548215,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+cow,2-103423-A-3.wav,158,6.0,6.0,2.64778108818521,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+cow,2-103424-A-3.wav,132,8.0,8.0,2.59227843571018,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Subtractive,Both plausible,1
+cow,2-103426-A-3.wav,140,1.0,1.0,2.53215117701754,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+cow,2-103427-A-3.wav,152,8.0,8.0,2.31613902844649,10.0,2.95543138325232,Subtractive,Both plausible,Subtractive,9.0,Subtractive,Both plausible,0
+cow,2-103428-A-3.wav,178,5.0,5.5,2.47037757140208,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+cow,2-104877-A-3.wav,359,5.0,5.0,2.59988948255956,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+cow,2-117795-A-3.wav,427,7.0,7.0,2.72883375357181,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+cow,2-117795-B-3.wav,427,11.0,10.0,2.99652841502534,10.0,2.95543138325232,Subtractive,Neither strong,Additive,9.0,Subtractive,Neither strong,0
+cow,3-124376-A-3.wav,427,9.0,9.0,3.55131194695716,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+cow,3-124376-B-3.wav,427,7.0,7.0,3.29108173007175,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+cow,3-126358-A-3.wav,427,8.0,8.0,2.61429467363339,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Subtractive,Both plausible,1
+cow,3-126358-B-3.wav,427,5.0,5.0,2.5959178023636,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+cow,3-152039-A-3.wav,427,7.0,7.0,2.74926243777317,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+cow,3-152039-B-3.wav,420,6.0,6.0,2.85754192833272,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+cow,3-160993-A-3.wav,427,5.0,5.0,2.58288878339969,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+cow,3-163727-A-3.wav,170,4.0,4.0,3.05932214492865,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+cow,4-174860-A-3.wav,396,7.0,7.0,2.57067230975459,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+cow,4-174860-B-3.wav,300,4.0,3.5,2.35753385559735,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+cow,4-181955-A-3.wav,427,8.0,8.0,2.98432992571198,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+cow,4-181955-B-3.wav,427,5.0,5.0,2.78958963408211,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+cow,4-181955-C-3.wav,427,5.0,5.0,3.08388253409457,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+cow,4-213915-A-3.wav,427,6.0,5.0,2.26881506922783,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+cow,4-213915-B-3.wav,427,8.0,7.0,2.73181803191382,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+cow,4-213915-C-3.wav,427,6.0,5.0,3.07317226094213,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+cow,5-194899-A-3.wav,179,8.0,8.0,3.09029891010127,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+cow,5-194899-B-3.wav,253,6.0,6.0,2.9450648865757,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+cow,5-194899-C-3.wav,154,7.0,7.0,3.43473873253182,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+cow,5-194899-D-3.wav,254,7.0,7.0,3.28196043911058,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+cow,5-202795-A-3.wav,398,7.0,7.0,2.61356903957508,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+cow,5-242492-A-3.wav,279,8.0,8.0,3.31035165297005,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+cow,5-253085-A-3.wav,222,9.0,9.0,3.52585276214634,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+cow,5-253085-B-3.wav,287,6.0,6.0,3.57370771319628,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+crickets,1-57316-A-13.wav,427,14.0,11.0,2.57966116506325,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crickets,1-57318-A-13.wav,427,14.0,13.0,2.14443842157855,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crickets,1-59102-A-13.wav,427,20.0,19.0,2.34305346192307,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crickets,1-65483-A-13.wav,427,22.0,19.0,1.99715322869629,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crickets,1-7456-A-13.wav,427,43.0,38.0,2.0819495940809,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crickets,1-80840-A-13.wav,427,19.0,18.0,3.32997223894654,10.0,2.95543138325232,Subtractive,Neither strong,Subtractive,9.0,Subtractive,Neither strong,0
+crickets,1-80841-A-13.wav,427,18.0,16.0,6.18259613383798,10.0,2.95543138325232,Additive,Neither strong,Additive,9.0,Additive,Neither strong,0
+crickets,1-9841-A-13.wav,427,47.0,42.0,2.83889116812793,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crickets,2-106019-A-13.wav,427,4.0,3.0,2.56772365604776,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+crickets,2-110613-A-13.wav,427,9.0,8.0,7.80785241176206,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+crickets,2-125821-A-13.wav,427,69.0,64.0,1.86491792341308,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crickets,2-125875-A-13.wav,427,36.0,33.0,2.88448539937383,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crickets,2-80844-A-13.wav,427,43.0,35.0,5.51869355733567,10.0,2.95543138325232,Subtractive,Neither strong,Subtractive,9.0,Subtractive,Neither strong,0
+crickets,2-83270-A-13.wav,417,4.0,3.0,3.98316926349991,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+crickets,2-85139-A-13.wav,427,22.0,20.0,2.22601436160448,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crickets,2-96033-A-13.wav,427,5.0,3.0,2.23463582885885,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+crickets,3-129338-A-13.wav,427,53.0,46.0,1.76222363231903,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crickets,3-129678-A-13.wav,427,27.0,25.0,7.34179123746624,10.0,2.95543138325232,Subtractive,Neither strong,Subtractive,9.0,Subtractive,Neither strong,0
+crickets,3-134802-A-13.wav,417,96.0,7.0,3.45269443495479,10.0,2.95543138325232,Subtractive,Neither strong,Additive,9.0,Additive,One meets threshold,1
+crickets,3-146033-A-13.wav,427,10.0,9.0,3.15594117770955,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+crickets,3-155766-A-13.wav,427,4.0,4.0,8.12270585346273,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+crickets,3-162786-A-13.wav,427,11.0,6.0,2.81005183572234,10.0,2.95543138325232,Subtractive,One meets threshold,Additive,9.0,Additive,Both plausible,1
+crickets,3-163607-A-13.wav,427,8.0,8.0,1.78348707567496,10.0,2.95543138325232,Subtractive,Both plausible,Subtractive,9.0,Subtractive,Both plausible,0
+crickets,3-163607-B-13.wav,427,8.0,8.0,1.82420200819771,10.0,2.95543138325232,Subtractive,Both plausible,Subtractive,9.0,Subtractive,Both plausible,0
+crickets,4-163697-A-13.wav,427,31.0,29.0,3.3487939614104,10.0,2.95543138325232,Subtractive,Neither strong,Subtractive,9.0,Subtractive,Neither strong,0
+crickets,4-171823-A-13.wav,427,8.0,7.0,3.33987978941187,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+crickets,4-172143-A-13.wav,427,10.0,8.0,2.22577869133734,10.0,2.95543138325232,Subtractive,Both plausible,Subtractive,9.0,Subtractive,Both plausible,0
+crickets,4-181362-A-13.wav,427,23.0,16.0,1.94509675504077,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crickets,4-194246-A-13.wav,427,17.0,14.0,2.29670122109859,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crickets,4-195707-A-13.wav,427,22.0,21.0,2.63091550743886,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crickets,4-195805-A-13.wav,427,21.0,19.0,2.34385552961931,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crickets,4-202749-A-13.wav,427,9.0,8.0,3.18876128026431,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+crickets,5-204352-A-13.wav,427,95.0,3.0,3.69991460610871,10.0,2.95543138325232,Subtractive,Neither strong,Additive,9.0,Additive,One meets threshold,1
+crickets,5-204352-B-13.wav,427,96.0,3.0,3.49656427155241,10.0,2.95543138325232,Subtractive,Neither strong,Additive,9.0,Additive,One meets threshold,1
+crickets,5-210540-A-13.wav,427,20.0,18.0,4.47795183130875,10.0,2.95543138325232,Subtractive,Neither strong,Subtractive,9.0,Subtractive,Neither strong,0
+crickets,5-215172-A-13.wav,427,7.0,6.0,3.58983485650648,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+crickets,5-215179-A-13.wav,427,19.0,17.0,2.7212830527784,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crickets,5-216213-A-13.wav,322,97.0,2.0,4.43089047672355,10.0,2.95543138325232,Subtractive,Neither strong,Additive,9.0,Additive,One meets threshold,1
+crickets,5-216214-A-13.wav,427,28.0,13.0,3.57277836864541,10.0,2.95543138325232,Subtractive,Neither strong,Subtractive,9.0,Subtractive,Neither strong,0
+crickets,5-216216-A-13.wav,427,91.0,4.0,5.05520031264342,10.0,2.95543138325232,Subtractive,Neither strong,Additive,9.0,Additive,One meets threshold,1
+crow,1-103298-A-9.wav,427,10.0,7.0,2.23920236330457,10.0,2.95543138325232,Subtractive,Both plausible,Additive,9.0,Subtractive,Both plausible,0
+crow,1-39835-A-9.wav,288,29.0,21.0,2.48148090222573,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crow,1-39835-B-9.wav,396,40.5,36.0,1.97170516780412,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crow,1-56233-A-9.wav,411,25.0,22.0,2.67738401374105,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crow,1-56234-A-9.wav,308,20.0,18.0,2.46256090039558,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crow,1-75162-A-9.wav,268,12.0,12.0,9.73893804641672,10.0,2.95543138325232,Additive,Neither strong,Additive,9.0,Additive,Neither strong,0
+crow,1-96950-A-9.wav,165,13.0,12.0,3.98149671003001,10.0,2.95543138325232,Additive,Neither strong,Additive,9.0,Additive,Neither strong,0
+crow,1-96950-B-9.wav,252,10.0,9.0,4.41705610381638,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+crow,2-108763-A-9.wav,427,13.0,13.0,2.64346716507487,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crow,2-108766-A-9.wav,427,12.0,12.0,2.31690537460645,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crow,2-108767-A-9.wav,427,15.0,14.0,2.31179677088192,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crow,2-108767-B-9.wav,427,11.0,10.0,2.2241675167003,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crow,2-108767-C-9.wav,427,16.0,15.0,2.49087772330535,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crow,2-109231-A-9.wav,427,5.0,3.0,2.69199084383997,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+crow,2-109231-B-9.wav,427,18.0,15.0,2.97466514368651,10.0,2.95543138325232,Subtractive,Neither strong,Subtractive,9.0,Subtractive,Neither strong,0
+crow,2-109231-C-9.wav,427,4.0,3.0,2.17668269915561,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+crow,3-112397-A-9.wav,427,13.0,12.0,2.15763218133231,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crow,3-117293-A-9.wav,110,5.0,4.0,3.92957976144899,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+crow,3-121348-A-9.wav,161,18.0,17.0,2.29474045081806,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crow,3-124925-A-9.wav,72,17.5,15.5,2.81344993748844,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crow,3-127890-A-9.wav,427,15.0,13.0,2.79905895865891,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crow,3-127890-B-9.wav,427,16.0,15.0,2.90125184145766,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crow,3-127890-C-9.wav,427,16.0,15.0,2.7752622196061,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crow,3-129264-A-9.wav,340,17.0,15.0,2.70127313059217,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crow,4-136381-A-9.wav,181,19.0,18.0,2.63882111994806,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crow,4-138344-A-9.wav,427,24.0,14.0,2.62857620723868,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crow,4-145081-A-9.wav,427,11.0,10.0,2.54945348189887,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crow,4-156227-A-9.wav,427,19.0,18.0,2.02340217287577,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crow,4-159426-A-9.wav,209,17.0,16.0,2.46156510349654,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crow,4-173865-A-9.wav,406,23.0,16.0,3.34572950230905,10.0,2.95543138325232,Subtractive,Neither strong,Subtractive,9.0,Subtractive,Neither strong,0
+crow,4-173865-B-9.wav,318,28.0,22.0,2.81642717916373,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crow,4-188287-A-9.wav,144,10.5,9.0,4.08057159504458,10.0,2.95543138325232,Additive,Neither strong,Additive,9.0,Additive,One meets threshold,0
+crow,5-213836-A-9.wav,427,18.0,17.0,2.31568881724574,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crow,5-213836-B-9.wav,427,23.0,20.0,2.37742637117446,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crow,5-213836-C-9.wav,427,19.0,18.0,2.28129124075048,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crow,5-213836-D-9.wav,427,20.0,19.0,2.85563084068204,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crow,5-214869-A-9.wav,427,16.0,15.0,2.49174216376253,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crow,5-222041-A-9.wav,427,17.0,16.0,2.61781708002839,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crow,5-242711-A-9.wav,427,16.0,13.0,1.87740286862252,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+crow,5-261325-A-9.wav,427,14.0,13.0,2.88629680560232,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+dog,1-100032-A-0.wav,22,13.0,13.0,4.99354974522065,10.0,2.95543138325232,Additive,Neither strong,Additive,9.0,Additive,Neither strong,0
+dog,1-110389-A-0.wav,26,13.0,11.0,3.35983874083129,10.0,2.95543138325232,Subtractive,Neither strong,Additive,9.0,Subtractive,Neither strong,0
+dog,1-30226-A-0.wav,373,10.0,9.0,1.96676623591186,10.0,2.95543138325232,Subtractive,Both plausible,Subtractive,9.0,Subtractive,Both plausible,0
+dog,1-30344-A-0.wav,166,5.0,4.0,4.0383800918535,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+dog,1-32318-A-0.wav,117,5.0,5.0,4.8736180028262,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+dog,1-59513-A-0.wav,248,5.0,4.0,3.02535827411512,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+dog,1-85362-A-0.wav,343,6.0,5.0,3.82120947869485,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+dog,1-97392-A-0.wav,102,12.0,11.0,3.78494756856027,10.0,2.95543138325232,Additive,Neither strong,Additive,9.0,Additive,Neither strong,0
+dog,2-114280-A-0.wav,168,4.0,4.0,4.78831085244361,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+dog,2-114587-A-0.wav,246,14.0,9.5,5.06643065403722,10.0,2.95543138325232,Additive,Neither strong,Additive,9.0,Additive,Neither strong,0
+dog,2-116400-A-0.wav,167,7.0,6.0,3.37796972682147,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+dog,2-117271-A-0.wav,407,6.0,5.0,3.14417586141885,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+dog,2-118072-A-0.wav,63,7.0,7.0,2.52310113779684,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+dog,2-118964-A-0.wav,75,12.0,10.0,2.55389186565263,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+dog,2-122104-A-0.wav,244,6.0,5.0,3.4791702023424,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+dog,2-122104-B-0.wav,185,6.0,5.0,4.03086943917912,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+dog,3-136288-A-0.wav,391,7.0,7.0,3.33921271371101,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+dog,3-144028-A-0.wav,371,10.0,9.0,3.08552506481899,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+dog,3-155312-A-0.wav,231,8.0,7.0,4.20125417330707,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+dog,3-157695-A-0.wav,165,6.0,5.0,4.06385617381715,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+dog,3-163459-A-0.wav,60,12.0,12.0,3.16513276339166,10.0,2.95543138325232,Subtractive,Neither strong,Subtractive,9.0,Subtractive,Neither strong,0
+dog,3-170015-A-0.wav,29,6.0,6.0,6.13899392024052,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+dog,3-180256-A-0.wav,260,7.0,6.0,4.57678787801148,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+dog,3-180977-A-0.wav,325,14.0,10.0,2.61352381092695,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+dog,4-182395-A-0.wav,38,5.0,5.0,3.5702523193161,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+dog,4-183992-A-0.wav,125,5.0,5.0,3.11250990707465,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+dog,4-184575-A-0.wav,162,9.5,8.0,4.51820368970757,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+dog,4-191687-A-0.wav,138,5.0,5.0,3.83361324850711,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+dog,4-192236-A-0.wav,182,4.0,4.0,5.18874023479826,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+dog,4-194754-A-0.wav,238,10.0,9.0,2.12539071586388,10.0,2.95543138325232,Subtractive,Both plausible,Subtractive,9.0,Subtractive,Both plausible,0
+dog,4-199261-A-0.wav,172,7.0,5.0,4.93115997519339,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+dog,4-207124-A-0.wav,171,4.0,4.0,4.23877796439833,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+dog,5-203128-A-0.wav,141,7.0,6.0,4.22203089055701,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+dog,5-203128-B-0.wav,275,8.0,7.0,6.26334226790286,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+dog,5-208030-A-0.wav,290,14.0,13.0,3.83014163443069,10.0,2.95543138325232,Subtractive,Neither strong,Subtractive,9.0,Subtractive,Neither strong,0
+dog,5-212454-A-0.wav,269,6.0,5.0,4.16208488938894,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+dog,5-213855-A-0.wav,239,7.0,6.0,3.8030702301845,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+dog,5-217158-A-0.wav,320,7.0,7.0,3.93048594395146,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+dog,5-231762-A-0.wav,111,3.0,3.0,4.75077270219405,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+dog,5-9032-A-0.wav,72,37.5,18.0,5.82236115203365,10.0,2.95543138325232,Subtractive,Neither strong,Additive,9.0,Subtractive,Neither strong,0
+frog,1-15689-A-4.wav,117,5.0,5.0,5.22487828814268,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+frog,1-15689-B-4.wav,112,5.0,5.0,4.90954474875876,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+frog,1-17970-A-4.wav,381,14.0,12.0,3.03567552369963,10.0,2.95543138325232,Subtractive,Neither strong,Subtractive,9.0,Subtractive,Neither strong,0
+frog,1-18755-A-4.wav,422,15.0,14.0,2.77329217668612,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+frog,1-18755-B-4.wav,427,19.0,15.0,2.81875723248942,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+frog,1-18757-A-4.wav,427,11.0,10.0,2.82233363525724,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+frog,1-31836-A-4.wav,427,17.0,14.0,2.20541031309078,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+frog,1-31836-B-4.wav,427,18.0,16.0,2.39141650491336,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+frog,2-32515-A-4.wav,394,15.5,8.0,5.04762932787169,10.0,2.95543138325232,Additive,Neither strong,Additive,9.0,Additive,One meets threshold,0
+frog,2-32515-B-4.wav,427,2.0,2.0,2.60948792334986,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+frog,2-32515-C-4.wav,423,6.0,5.0,3.79313126420655,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+frog,2-32515-D-4.wav,385,8.0,7.0,4.84550588220882,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+frog,2-32834-A-4.wav,427,6.0,6.0,3.65538469612577,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+frog,2-52085-A-4.wav,352,10.0,9.0,5.62956059710536,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+frog,2-52085-B-4.wav,367,10.0,9.0,5.34185745948428,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+frog,2-52789-A-4.wav,427,8.0,7.0,2.43315370909135,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+frog,3-102908-A-4.wav,427,38.0,28.0,2.19200436454876,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+frog,3-70962-A-4.wav,427,20.0,16.0,2.64169719265438,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+frog,3-70962-B-4.wav,427,20.0,17.0,3.01251727097897,10.0,2.95543138325232,Subtractive,Neither strong,Subtractive,9.0,Subtractive,Neither strong,0
+frog,3-70962-C-4.wav,427,19.0,17.0,2.97217649047523,10.0,2.95543138325232,Subtractive,Neither strong,Subtractive,9.0,Subtractive,Neither strong,0
+frog,3-71964-A-4.wav,119,4.0,4.0,4.5467563969942,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+frog,3-71964-B-4.wav,250,8.0,5.0,5.43924274331334,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+frog,3-71964-C-4.wav,234,6.0,5.5,5.26199689702548,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+frog,3-83527-A-4.wav,415,20.0,16.0,4.0583438364747,10.0,2.95543138325232,Subtractive,Neither strong,Subtractive,9.0,Subtractive,Neither strong,0
+frog,4-130584-A-4.wav,361,24.0,23.0,3.27498424417169,10.0,2.95543138325232,Subtractive,Neither strong,Subtractive,9.0,Subtractive,Neither strong,0
+frog,4-154793-A-4.wav,427,8.0,7.0,3.23249250943841,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+frog,4-99193-A-4.wav,427,12.0,11.0,2.48740869547409,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+frog,4-99193-B-4.wav,421,14.0,13.0,2.35423825743501,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+frog,4-99644-A-4.wav,427,12.0,11.0,2.96806097117771,10.0,2.95543138325232,Subtractive,Neither strong,Subtractive,9.0,Subtractive,Neither strong,0
+frog,4-99644-B-4.wav,427,7.0,6.0,5.08799980291703,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+frog,4-99644-C-4.wav,423,7.0,6.0,4.81022754606532,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+frog,4-99644-D-4.wav,193,8.0,8.0,4.40378884082443,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+frog,5-156026-A-4.wav,154,8.0,7.0,2.76310669072601,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+frog,5-156026-B-4.wav,354,7.0,6.0,2.01182101922438,10.0,2.95543138325232,Subtractive,Both plausible,Additive,9.0,Additive,Both plausible,1
+frog,5-156026-C-4.wav,22,7.0,6.5,2.6919489892401,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+frog,5-156026-D-4.wav,151,8.0,8.0,2.94212248351421,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+frog,5-187201-A-4.wav,427,18.0,6.0,3.96719654536608,10.0,2.95543138325232,Subtractive,Neither strong,Additive,9.0,Additive,One meets threshold,1
+frog,5-187201-B-4.wav,427,21.0,7.0,4.38451477419477,10.0,2.95543138325232,Subtractive,Neither strong,Additive,9.0,Additive,One meets threshold,1
+frog,5-189795-A-4.wav,401,10.0,9.0,3.05264703708902,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+frog,5-237499-A-4.wav,376,15.0,14.0,2.21832085859042,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+hen,1-18074-A-6.wav,130,7.0,6.0,2.95917062759495,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+hen,1-18074-B-6.wav,73,5.0,5.0,3.5909770590475,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+hen,1-31251-A-6.wav,427,13.0,11.0,2.7159216866316,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+hen,1-31251-B-6.wav,427,17.0,14.0,2.60027776964051,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+hen,1-5996-A-6.wav,284,9.0,8.5,3.70122558189095,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+hen,1-71030-A-6.wav,427,12.0,11.0,2.28056537403805,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+hen,1-72229-A-6.wav,425,9.0,8.0,2.9738113289875,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+hen,1-72229-B-6.wav,371,6.0,5.0,4.15095298486932,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+hen,2-120586-A-6.wav,153,11.0,9.0,4.26836194951815,10.0,2.95543138325232,Additive,Neither strong,Additive,9.0,Additive,One meets threshold,0
+hen,2-120587-A-6.wav,140,10.0,9.0,3.14492771109564,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+hen,2-127109-A-6.wav,167,8.0,5.0,3.09918523951693,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+hen,2-134049-A-6.wav,170,3.5,3.0,4.59006553343854,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+hen,2-157488-A-6.wav,155,12.0,10.0,2.9516921389097,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+hen,2-72268-A-6.wav,394,5.0,5.0,4.05141413676124,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+hen,2-75726-A-6.wav,93,9.0,7.0,3.59733046262177,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+hen,2-76868-A-6.wav,364,11.0,9.0,3.23319785021983,10.0,2.95543138325232,Subtractive,Neither strong,Additive,9.0,Additive,One meets threshold,1
+hen,3-164216-A-6.wav,232,6.0,5.0,4.84694673492911,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+hen,3-164216-B-6.wav,201,4.0,4.0,4.62728451246335,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+hen,3-164216-C-6.wav,230,5.0,5.0,4.29742903444249,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+hen,3-171281-A-6.wav,427,19.0,17.0,2.59983154024575,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+hen,3-178096-A-6.wav,416,6.0,5.0,4.13347450391303,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+hen,3-187549-A-6.wav,422,8.0,7.0,1.90215247895908,10.0,2.95543138325232,Subtractive,Both plausible,Subtractive,9.0,Subtractive,Both plausible,0
+hen,3-187549-B-6.wav,204,10.0,9.0,3.97093681472423,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+hen,3-188390-A-6.wav,168,14.0,11.0,2.94829088613194,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+hen,4-197103-A-6.wav,426,2.0,2.0,3.77383233742908,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+hen,4-200330-A-6.wav,427,8.0,7.0,2.25518014210599,10.0,2.95543138325232,Subtractive,Both plausible,Additive,9.0,Subtractive,Both plausible,0
+hen,4-200330-B-6.wav,399,39.0,28.0,1.93478258221646,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+hen,4-204830-A-6.wav,268,40.5,19.0,2.11260165551356,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+hen,4-232495-A-6.wav,426,10.0,9.0,4.27639406744924,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+hen,4-234879-A-6.wav,427,11.0,9.0,2.33773655675771,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,Both plausible,0
+hen,4-244318-A-6.wav,201,12.0,8.0,2.88614281740369,10.0,2.95543138325232,Subtractive,One meets threshold,Additive,9.0,Additive,Both plausible,1
+hen,4-253649-A-6.wav,265,2.0,2.0,5.68555694791212,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+hen,5-244315-A-6.wav,427,8.0,7.0,2.66990668597971,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+hen,5-244315-B-6.wav,427,13.0,11.0,2.35007240898219,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+hen,5-244315-C-6.wav,427,33.0,20.0,2.12395543407944,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+hen,5-248341-A-6.wav,344,4.0,4.0,4.01515892428943,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+hen,5-248341-B-6.wav,319,3.0,3.0,4.64301866245312,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+hen,5-248341-C-6.wav,320,9.0,8.0,4.26747530367287,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+hen,5-263831-A-6.wav,427,14.0,14.0,2.01603124322222,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+hen,5-263831-B-6.wav,420,11.0,10.0,2.43558283932616,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+insects,1-17585-A-7.wav,427,13.0,11.0,2.55154440898749,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+insects,1-19501-A-7.wav,49,7.0,7.0,2.08779541353676,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Subtractive,Both plausible,1
+insects,1-46938-A-7.wav,427,17.0,16.0,2.05754745545784,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+insects,1-46938-B-7.wav,427,24.0,22.0,1.96612043682621,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+insects,1-73585-A-7.wav,427,24.0,22.0,1.87945417390188,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+insects,1-75189-A-7.wav,427,11.0,10.0,1.94720823980736,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+insects,1-7973-A-7.wav,186,28.5,25.5,2.40290885150576,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+insects,1-80785-A-7.wav,427,3.0,2.0,2.2275986772761,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+insects,2-160128-A-7.wav,427,3.0,3.0,2.22266111495956,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+insects,2-81970-A-7.wav,427,5.0,5.0,2.73930522994753,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+insects,2-81970-B-7.wav,427,4.0,4.0,2.58005215306289,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+insects,2-81970-C-7.wav,389,7.0,7.0,2.64185958417142,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+insects,2-82077-A-7.wav,417,2.0,2.0,2.76108303214997,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+insects,2-99955-A-7.wav,308,5.0,5.0,1.78899422779963,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+insects,2-99955-B-7.wav,170,5.0,5.0,1.79121822549531,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+insects,2-99955-C-7.wav,260,5.0,5.0,1.9447076673539,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+insects,3-104761-A-7.wav,427,6.0,6.0,2.10459346780872,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+insects,3-104761-B-7.wav,427,14.0,13.0,2.20750155065527,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+insects,3-105235-A-7.wav,427,10.0,9.0,2.18986628447849,10.0,2.95543138325232,Subtractive,Both plausible,Subtractive,9.0,Subtractive,Both plausible,0
+insects,3-105236-A-7.wav,427,11.0,10.0,2.1501293759291,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+insects,3-110913-A-7.wav,427,4.0,4.0,2.12833200360258,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+insects,3-110913-B-7.wav,427,4.0,3.0,2.12531007642721,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+insects,3-110913-C-7.wav,427,4.0,4.0,2.13331405423397,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+insects,3-110913-D-7.wav,427,8.0,7.0,2.27244559641254,10.0,2.95543138325232,Subtractive,Both plausible,Additive,9.0,Subtractive,Both plausible,0
+insects,4-130891-A-7.wav,287,9.0,8.0,2.2749345303456,10.0,2.95543138325232,Subtractive,Both plausible,Subtractive,9.0,Subtractive,Both plausible,0
+insects,4-133895-A-7.wav,76,27.5,19.5,2.61182530451649,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+insects,4-143118-A-7.wav,427,6.0,6.0,1.74028063094898,10.0,2.95543138325232,Subtractive,Both plausible,Subtractive,9.0,Subtractive,Both plausible,0
+insects,4-143118-B-7.wav,427,8.0,7.0,1.82397204530065,10.0,2.95543138325232,Subtractive,Both plausible,Subtractive,9.0,Subtractive,Both plausible,0
+insects,4-182314-A-7.wav,427,8.0,8.0,2.0060361325247,10.0,2.95543138325232,Subtractive,Both plausible,Subtractive,9.0,Subtractive,Both plausible,0
+insects,4-182314-B-7.wav,427,6.0,6.0,1.80831383984898,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Subtractive,Both plausible,1
+insects,4-191246-A-7.wav,427,22.0,17.0,2.19738378988494,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+insects,4-191246-B-7.wav,410,5.5,5.0,1.96615580969447,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+insects,5-194932-A-7.wav,427,2.0,2.0,2.54925726271149,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+insects,5-195517-A-7.wav,309,16.0,15.0,3.18726715064041,10.0,2.95543138325232,Subtractive,Neither strong,Subtractive,9.0,Subtractive,Neither strong,0
+insects,5-195518-A-7.wav,427,4.0,4.0,3.49481653495266,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+insects,5-197446-A-7.wav,427,13.0,12.0,1.87947042142243,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+insects,5-198278-A-7.wav,427,24.0,17.0,2.08654856703081,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+insects,5-198278-B-7.wav,427,19.0,15.0,2.09149187034897,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+insects,5-198278-C-7.wav,427,17.0,14.0,2.10928995537441,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+insects,5-233787-A-7.wav,423,10.0,10.0,4.03613419593425,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,Neither strong,0
+pig,1-208757-A-2.wav,427,12.0,11.0,2.64289500792343,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+pig,1-208757-B-2.wav,427,14.0,12.0,2.01652172629093,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+pig,1-208757-C-2.wav,427,15.0,13.0,2.11890673224849,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+pig,1-208757-D-2.wav,427,15.0,13.0,2.27087788312144,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+pig,1-208757-E-2.wav,427,12.0,10.0,2.36608044471465,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+pig,1-260640-A-2.wav,427,25.0,19.0,3.1363306910612,10.0,2.95543138325232,Subtractive,Neither strong,Subtractive,9.0,Subtractive,Neither strong,0
+pig,1-260640-B-2.wav,403,26.0,22.0,2.71435819429978,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+pig,1-260640-C-2.wav,427,19.0,16.0,4.50361453896075,10.0,2.95543138325232,Subtractive,Neither strong,Subtractive,9.0,Subtractive,Neither strong,0
+pig,2-158746-A-2.wav,405,7.0,6.0,2.89545273560406,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+pig,2-158746-B-2.wav,398,9.0,8.0,2.6807848968851,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+pig,2-158746-C-2.wav,390,23.0,19.0,2.35805399169359,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+pig,2-158746-D-2.wav,365,32.0,20.0,1.89930541888434,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+pig,2-166644-A-2.wav,427,14.0,12.0,2.29714268690234,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+pig,2-166644-B-2.wav,427,17.0,15.0,2.13638815110381,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+pig,2-166644-C-2.wav,366,15.0,13.0,2.25511407229577,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+pig,2-37870-A-2.wav,427,31.0,28.0,3.78549750311835,10.0,2.95543138325232,Subtractive,Neither strong,Subtractive,9.0,Subtractive,Neither strong,0
+pig,3-233151-A-2.wav,147,31.0,27.0,3.69274986256474,10.0,2.95543138325232,Subtractive,Neither strong,Subtractive,9.0,Subtractive,Neither strong,0
+pig,3-253081-A-2.wav,427,17.0,14.0,2.06331723492828,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+pig,3-253084-A-2.wav,286,23.5,15.0,3.53048672494818,10.0,2.95543138325232,Subtractive,Neither strong,Subtractive,9.0,Subtractive,Neither strong,0
+pig,3-253084-B-2.wav,278,27.0,19.0,3.89940064664173,10.0,2.95543138325232,Subtractive,Neither strong,Subtractive,9.0,Subtractive,Neither strong,0
+pig,3-253084-C-2.wav,262,10.0,9.0,3.19967956698759,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+pig,3-253084-D-2.wav,278,24.0,18.5,3.15061091243053,10.0,2.95543138325232,Subtractive,Neither strong,Subtractive,9.0,Subtractive,Neither strong,0
+pig,3-253084-E-2.wav,265,28.0,22.0,3.76287486183883,10.0,2.95543138325232,Subtractive,Neither strong,Subtractive,9.0,Subtractive,Neither strong,0
+pig,3-257858-A-2.wav,187,16.0,12.0,2.64411917760216,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+pig,4-132383-A-2.wav,427,22.0,17.0,2.06466471932285,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+pig,4-132383-B-2.wav,419,13.0,10.0,2.56446208805852,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+pig,4-147240-A-2.wav,427,19.0,16.0,1.89755076435565,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+pig,4-147240-B-2.wav,427,20.0,18.0,1.84061355894601,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+pig,4-234644-A-2.wav,423,17.0,14.0,2.99330667998416,10.0,2.95543138325232,Subtractive,Neither strong,Subtractive,9.0,Subtractive,Neither strong,0
+pig,4-250869-A-2.wav,427,24.0,19.0,2.14744330076544,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+pig,4-250869-B-2.wav,427,37.0,34.0,2.7438871850421,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+pig,4-250869-C-2.wav,421,25.0,22.0,2.4739598660607,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+pig,5-103415-A-2.wav,416,13.0,12.0,3.11398148529702,10.0,2.95543138325232,Subtractive,Neither strong,Subtractive,9.0,Subtractive,Neither strong,0
+pig,5-103416-A-2.wav,131,13.0,11.0,4.39171588006983,10.0,2.95543138325232,Additive,Neither strong,Additive,9.0,Additive,Neither strong,0
+pig,5-103418-A-2.wav,200,9.0,9.0,3.12295296775228,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+pig,5-103420-A-2.wav,57,19.0,17.0,5.82974918300787,10.0,2.95543138325232,Additive,Neither strong,Additive,9.0,Additive,Neither strong,0
+pig,5-103421-A-2.wav,282,14.0,12.0,4.44189786239313,10.0,2.95543138325232,Additive,Neither strong,Additive,9.0,Additive,Neither strong,0
+pig,5-103422-A-2.wav,33,10.0,10.0,3.77264735121925,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,Neither strong,0
+pig,5-117250-A-2.wav,68,7.0,7.0,3.66307986047471,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+pig,5-127990-A-2.wav,427,13.0,10.0,2.41626904459117,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+rooster,1-26806-A-1.wav,164,2.0,2.0,9.11325978397991,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+rooster,1-27724-A-1.wav,175,16.0,15.0,3.4529962518939,10.0,2.95543138325232,Subtractive,Neither strong,Subtractive,9.0,Subtractive,Neither strong,0
+rooster,1-34119-A-1.wav,154,5.0,5.0,8.91549258756936,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+rooster,1-34119-B-1.wav,165,12.0,11.0,15.1084389444307,10.0,2.95543138325232,Additive,Neither strong,Additive,9.0,Additive,Neither strong,0
+rooster,1-39923-A-1.wav,193,6.0,5.0,6.23956063353558,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+rooster,1-40730-A-1.wav,212,3.0,3.0,5.58791582532559,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+rooster,1-43382-A-1.wav,221,3.0,3.0,11.9544642293258,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+rooster,1-44831-A-1.wav,161,4.0,4.0,5.85784946535588,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+rooster,2-100786-A-1.wav,204,3.0,3.0,9.53224169304203,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+rooster,2-65750-A-1.wav,163,2.0,2.0,4.22903018553378,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+rooster,2-71162-A-1.wav,173,3.0,3.0,9.83981990186357,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+rooster,2-81270-A-1.wav,179,6.0,5.0,7.65935247157566,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+rooster,2-95035-A-1.wav,148,8.0,7.0,9.75647919857524,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+rooster,2-95258-A-1.wav,232,12.0,9.5,5.94577529704199,10.0,2.95543138325232,Additive,Neither strong,Additive,9.0,Additive,Neither strong,0
+rooster,2-95258-B-1.wav,279,11.0,9.0,5.02912519780685,10.0,2.95543138325232,Additive,Neither strong,Additive,9.0,Additive,One meets threshold,0
+rooster,2-96460-A-1.wav,158,8.0,6.5,6.35999016524632,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+rooster,3-107219-A-1.wav,136,8.0,7.0,9.41702045285619,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+rooster,3-116135-A-1.wav,203,2.0,2.0,11.2117425114725,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+rooster,3-134049-A-1.wav,248,3.0,3.0,8.24914346061088,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+rooster,3-137152-A-1.wav,196,2.0,2.0,5.58549677792581,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+rooster,3-145382-A-1.wav,176,2.0,2.0,7.97445209915203,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+rooster,3-149189-A-1.wav,139,2.0,2.0,14.0145962015413,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+rooster,3-154957-A-1.wav,224,2.0,2.0,11.9378250354921,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+rooster,3-163288-A-1.wav,151,6.0,5.0,6.65323563526226,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+rooster,4-164021-A-1.wav,244,7.0,7.5,7.11417462645369,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+rooster,4-164064-A-1.wav,151,7.0,7.0,7.03677315779164,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+rooster,4-164064-B-1.wav,143,15.0,14.0,7.88780104779346,10.0,2.95543138325232,Additive,Neither strong,Additive,9.0,Additive,Neither strong,0
+rooster,4-164064-C-1.wav,133,10.0,9.0,9.06530899750354,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+rooster,4-164859-A-1.wav,200,2.0,2.0,5.26130128974511,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+rooster,4-170078-A-1.wav,161,8.0,7.0,4.95862562642719,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+rooster,4-183487-A-1.wav,126,9.0,8.0,5.94838607447099,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+rooster,4-208021-A-1.wav,172,2.0,2.0,4.92196394357191,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+rooster,5-194930-A-1.wav,140,4.0,4.0,6.92926404662968,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+rooster,5-194930-B-1.wav,206,3.0,3.0,8.74939035906339,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+rooster,5-200334-A-1.wav,155,3.0,3.0,8.89358306972577,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+rooster,5-200334-B-1.wav,152,2.0,2.0,12.558383674762,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+rooster,5-200339-A-1.wav,152,7.0,7.0,7.82600115410009,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+rooster,5-233160-A-1.wav,140,3.0,3.0,8.84847989505446,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+rooster,5-234879-A-1.wav,196,8.5,8.0,4.97413145352174,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+rooster,5-234879-B-1.wav,185,6.0,6.0,5.5653692505516,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+sheep,1-121951-A-8.wav,427,9.0,8.0,2.15713547084344,10.0,2.95543138325232,Subtractive,Both plausible,Subtractive,9.0,Subtractive,Both plausible,0
+sheep,1-196660-A-8.wav,427,10.0,10.0,2.27877970094289,10.0,2.95543138325232,Subtractive,Both plausible,Subtractive,9.0,Subtractive,One meets threshold,0
+sheep,1-196660-B-8.wav,427,15.0,14.0,2.31762585456687,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+sheep,1-49409-A-8.wav,427,13.0,13.0,3.31022436071015,10.0,2.95543138325232,Subtractive,Neither strong,Subtractive,9.0,Subtractive,Neither strong,0
+sheep,1-49409-B-8.wav,427,11.0,11.0,2.89369540046307,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+sheep,1-57795-A-8.wav,340,11.0,11.0,3.46915043568783,10.0,2.95543138325232,Additive,Neither strong,Additive,9.0,Subtractive,Neither strong,1
+sheep,1-75190-A-8.wav,384,12.0,11.0,3.94169703001046,10.0,2.95543138325232,Additive,Neither strong,Additive,9.0,Additive,Neither strong,0
+sheep,1-88574-A-8.wav,427,8.0,8.0,2.56256486632273,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Subtractive,Both plausible,1
+sheep,2-110614-A-8.wav,427,16.0,16.0,2.44142151554502,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+sheep,2-110614-B-8.wav,427,16.0,15.0,2.47328958095947,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+sheep,2-119161-A-8.wav,172,13.5,12.0,4.98298792577414,10.0,2.95543138325232,Additive,Neither strong,Additive,9.0,Additive,Neither strong,0
+sheep,2-119161-B-8.wav,310,13.0,13.0,4.56589190157984,10.0,2.95543138325232,Additive,Neither strong,Additive,9.0,Additive,Neither strong,0
+sheep,2-119161-C-8.wav,172,17.0,15.0,3.99551752050637,10.0,2.95543138325232,Subtractive,Neither strong,Subtractive,9.0,Subtractive,Neither strong,0
+sheep,2-182508-A-8.wav,427,12.0,12.0,2.2734336553757,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+sheep,2-182508-B-8.wav,427,13.0,12.0,2.26867592852735,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+sheep,2-196688-A-8.wav,427,24.0,22.0,2.13349156592229,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+sheep,3-140199-A-8.wav,427,19.0,18.0,2.3390840947992,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+sheep,3-140199-B-8.wav,427,20.0,19.0,2.09567245940801,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+sheep,3-140199-C-8.wav,427,18.0,18.0,2.41396670256828,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+sheep,3-140199-D-8.wav,427,16.0,15.0,2.36931559870795,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+sheep,3-197408-A-8.wav,427,17.0,16.0,2.53021016373059,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+sheep,3-197408-B-8.wav,427,19.0,18.0,2.4388317254042,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+sheep,3-197408-C-8.wav,427,22.0,21.0,1.84911022658795,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+sheep,3-20861-A-8.wav,427,13.0,13.0,2.99864879471605,10.0,2.95543138325232,Subtractive,Neither strong,Subtractive,9.0,Subtractive,Neither strong,0
+sheep,4-188703-A-8.wav,424,6.5,6.0,2.17402546236757,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+sheep,4-188703-B-8.wav,427,6.0,6.0,2.06194142972353,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+sheep,4-188703-C-8.wav,427,4.0,4.0,1.99727229958305,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+sheep,4-188703-D-8.wav,427,6.0,6.0,2.2162715852305,10.0,2.95543138325232,Additive,Both plausible,Additive,9.0,Additive,Both plausible,0
+sheep,4-196671-A-8.wav,427,17.0,16.0,2.62177769284136,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+sheep,4-196671-B-8.wav,427,16.0,13.0,2.54307722592203,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+sheep,4-196672-A-8.wav,427,62.0,60.0,2.58037273115024,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+sheep,4-250864-A-8.wav,298,9.0,9.0,4.01880492144453,10.0,2.95543138325232,Additive,One meets threshold,Additive,9.0,Additive,One meets threshold,0
+sheep,5-198891-A-8.wav,250,22.0,21.0,2.62195785278457,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+sheep,5-198891-B-8.wav,359,21.0,20.0,2.65342348896895,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+sheep,5-198891-C-8.wav,337,17.0,16.0,3.01253295202721,10.0,2.95543138325232,Subtractive,Neither strong,Subtractive,9.0,Subtractive,Neither strong,0
+sheep,5-198891-D-8.wav,320,18.0,18.0,3.01203553265298,10.0,2.95543138325232,Subtractive,Neither strong,Subtractive,9.0,Subtractive,Neither strong,0
+sheep,5-200329-A-8.wav,427,13.0,12.0,2.34679981445945,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
+sheep,5-200329-B-8.wav,427,9.0,9.0,2.21295218538468,10.0,2.95543138325232,Subtractive,Both plausible,Subtractive,9.0,Subtractive,Both plausible,0
+sheep,5-200329-C-8.wav,427,10.0,10.0,2.57370356535111,10.0,2.95543138325232,Subtractive,Both plausible,Subtractive,9.0,Subtractive,One meets threshold,0
+sheep,5-61635-A-8.wav,427,18.0,18.0,2.56805123712483,10.0,2.95543138325232,Subtractive,One meets threshold,Subtractive,9.0,Subtractive,One meets threshold,0
