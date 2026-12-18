@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>動物叫聲盲聽｜ASAS</title>
+<style>
+:root{--ink:#162d4b;--teal:#00766e;--deep:#005c58;--muted:#526783;--line:#d7e0ed;--wash:#eef8f6;--gold:#df9a27}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#fff;font:16px/1.6 "Segoe UI","Microsoft JhengHei","Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+body:before{display:block;content:"";height:5px;background:linear-gradient(90deg,#193765 0 58%,#007c79 58% 91%,#df9a27 91%)}
+[hidden]{display:none!important}
+main{width:min(900px,92%);margin:clamp(15px,3.4vh,36px) auto 28px}
+h1,h2,h3,p{margin:0;line-height:1.4}
+h1{font-size:clamp(24px,3.2vw,32px);letter-spacing:-.02em}
+h2{font-size:21px}h3{font-size:17px}
+button,input{font:inherit;color:inherit;accent-color:var(--teal);margin:0}
+button{min-height:42px;background:#fff;border:1px solid #bbcadd;border-radius:7px;cursor:pointer;padding:6px 16px;font-weight:600;line-height:1.4;touch-action:manipulation}
+button:enabled:hover{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+button:disabled{color:#77869b;background:#f5f7fb;border-color:var(--line);cursor:default}
+button.primary:enabled,button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+button.primary:enabled:hover,button[aria-pressed=true]:hover{background:var(--deep)}
+button.link{padding-inline:0;color:var(--muted);border:none;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+button.link:hover{color:var(--teal);box-shadow:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.bar,.tools,.transport,.footer,.bottom,.scorehead{display:flex;align-items:center;gap:8px 16px}
+.bar,.footer,.scorehead,.bottom{justify-content:space-between}
+.progress{min-width:142px;text-align:right;font-size:14px;font-weight:700;color:var(--teal)}
+progress{display:block;appearance:none;width:100%;height:6px;border:none;border-radius:3px;margin-top:6px;background:#e5edf2;overflow:hidden}
+progress::-webkit-progress-bar{background:#e5edf2}progress::-webkit-progress-value{background:var(--teal)}progress::-moz-progress-bar{background:var(--teal)}
+.guide{margin:10px 0 15px;color:var(--muted);line-height:1.65;font-size:15px}
+.console{border-top:3px solid var(--teal);padding:12px 17px;background:var(--wash);border-radius:4px}
+.tools{justify-content:space-between;flex-wrap:wrap}
+.tools label{display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-size:14px}
+input[type=checkbox]{width:17px;height:17px}
+input[type=range]{min-width:0;cursor:pointer;height:30px}
+input:disabled{cursor:default}
+.transport{margin-top:8px;gap:10px}
+#volume{width:95px}#seek{flex:1;width:0}
+.play,.icon{display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.play{min-width:92px}.icon{padding:0;width:42px}
+.play svg,.icon svg{width:18px;height:18px;fill:currentColor;flex:none}
+#now{font-weight:700;min-width:7.4em}
+#clock{font-size:14px;white-space:nowrap;color:var(--muted)}
+#error,.warn{color:#973c22;font-size:14px}
+#error:not(:empty){margin-top:8px}
+.scorehead{margin:16px 0 4px}
+.scorehead b,.footer b{font-size:15px;color:var(--teal)}
+.scale{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);padding:0 0 9px;gap:3px;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:92px 76px minmax(0,1fr) 72px;gap:16px;align-items:center;padding:7px 9px;border-bottom:1px solid var(--line)}
+.row.active{background:var(--wash);box-shadow:inset 3px 0 var(--teal)}
+.status{color:var(--muted);font-size:14px}
+.rated .status{color:var(--deep);font-weight:600}
+.rating{width:100%;height:40px!important}
+.row:not(.rated) .rating{appearance:none;background:transparent}
+.row:not(.rated) .rating::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:#c1d5db}
+.row:not(.rated) .rating::-moz-range-track{height:6px;border-radius:3px;background:#c1d5db}
+.row:not(.rated) .rating:disabled::-webkit-slider-runnable-track{background:#e3eaf1}
+.row:not(.rated) .rating:disabled::-moz-range-track{background:#e3eaf1}
+.row:not(.rated) .rating::-webkit-slider-thumb{appearance:none;width:16px;height:16px;margin-top:-5px;border-radius:50%;background:var(--teal);opacity:0}
+.row:not(.rated) .rating::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--teal);opacity:0}
+.row:not(.rated) .rating:focus-visible::-webkit-slider-thumb{opacity:.7}
+.row:not(.rated) .rating:focus-visible::-moz-range-thumb{opacity:.7}
+.row input[type=number]{width:100%;min-width:0;height:38px;text-align:center;background:white;border:1px solid #bac9d8;border-radius:5px;font-weight:700;color:var(--deep);padding:0 2px;appearance:textfield;-moz-appearance:textfield}
+.row input[type=number]::-webkit-inner-spin-button,.row input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.row input[type=number]:disabled{background:#f5f7fa;color:var(--muted);border-color:var(--line)}
+.row input:invalid{border-color:#ac4428;color:#ac4428}
+.footer{margin-top:14px}
+.footer span{font-size:14px;color:var(--muted);text-align:center}
+.bottom,.note{font-size:14px;color:var(--muted)}
+.bottom{margin-top:6px}
+.bottom button{flex:none}
+.results h2{margin-top:8px}.results .tools{margin:16px 0 18px}
+.results h3{margin:22px 0 8px}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:8px 10px}
+th:first-child,td:first-child{text-align:left}
+thead{background:#edf3fa;color:#26456d}
+.results .reference{color:var(--deep);background:var(--wash)}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;padding:10px 0;overflow-wrap:anywhere}
+.results .play{min-width:64px;padding:5px 9px}
+dialog{max-width:min(92%,410px);padding:24px;border:1px solid var(--line);border-radius:10px;color:inherit}
+dialog::backdrop{background:rgba(16,34,54,.45)}
+dialog p{margin:12px 0 20px;line-height:1.65}
+dialog .tools{justify-content:flex-end}
+@media(max-width:660px){
+ main{width:94%}.progress{min-width:98px;font-size:13px}
+ h1{font-size:22px}.bar{gap:6px}.guide{font-size:14px;margin:7px 0 12px}
+ .console{padding:9px 10px}.tools{gap:7px 10px}.tools label{font-size:13px}
+ .transport{flex-wrap:wrap;gap:3px 9px}.transport .icon{min-height:36px;width:36px}
+ #now{font-size:14px;min-width:6.7em}#clock{margin-left:auto;font-size:13px}
+ #seek{order:4;flex:1 0 100%;height:23px}#volume{width:75px}
+ .scorehead{margin-top:12px}h2{font-size:18px}
+ .scorehead b,.footer b{font-size:14px}
+ .scale{font-size:12px;padding-bottom:6px}
+ .row{grid-template-columns:64px 48px minmax(0,1fr) 53px;gap:8px;padding:6px 3px}
+ .row .play{min-width:0;gap:6px;padding-inline:5px}
+ .row input[type=number]{height:36px}.status{font-size:13px}
+ .footer{gap:6px;margin-top:10px;flex-wrap:wrap}.footer span{order:3;flex:1 0 100%;font-size:13px}
+ .bottom,.bottom .link,.note{font-size:13px}
+ .bottom{gap:10px}.results table{font-size:13px}.results td,.results th{padding:7px 3px}
+ .results .play{font-size:14px}.results .tools{gap:10px}
+}
+@media(max-width:410px){
+ .scale span{display:flex;flex-direction:column;text-align:center}.scale span:first-child{text-align:left}.scale span:last-child{text-align:right}
+ .tools .vol{flex:1 0 100%}#volume{flex:1;height:22px}
+ .row{grid-template-columns:57px 42px minmax(0,1fr) 46px;gap:6px}
+ .bar{flex-wrap:wrap}.bar .progress{flex-grow:1}.status{font-size:12px}
+}
+
+.splash{max-width:730px;margin:5vh auto 0}
+.brand{display:flex;align-items:center;gap:10px;color:var(--teal);font-weight:700;letter-spacing:.06em;font-size:14px;margin-bottom:16px}
+.signal{display:inline-flex;align-items:center;height:30px;gap:3px}.signal i{width:3px;background:var(--teal);border-radius:3px}
+.splash h1{font-size:clamp(26px,5vw,39px)}.splash p,.splash li{line-height:1.75}
+.parts{margin:22px 0 24px;border-top:1px solid var(--line)}.parts div{display:flex;gap:20px;align-items:center;border-bottom:1px solid var(--line);padding:13px 0}
+.parts b{font-size:18px;min-width:124px}.parts strong{margin-left:auto;color:var(--teal);white-space:nowrap}.parts span{font-size:15px;color:var(--muted)}
+select,input[type=text],textarea{border:1px solid #b0c2d2;background:white;border-radius:6px;padding:9px;color:var(--ink);font:inherit;min-width:0;width:100%}
+.fields{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:12px;margin:0 0 16px}.fields label{font-weight:bold;font-size:14px}.fields input,.fields select{margin-top:5px;height:43px;font-size:16px;font-weight:400}
+.console p{margin:4px 0}.fiver{display:grid;grid-template-columns:94px 80px auto;gap:15px}.stars,.options{display:flex;gap:8px}.stars button,.options button{flex:1}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}.pair button{min-height:64px;font-size:18px}.options{margin:12px 0 18px}
+#questions .play,#questions [data-n]{font-weight:650}#questions button[data-n].live,#reference.live{background:var(--ink);color:#fff}
+#pos{display:flex;gap:4px;margin:16px 0 8px}#pos i{height:5px;flex:1;background:#e4ecf2;border-radius:2px}#pos .filled{background:var(--teal)}#pos .current{background:var(--gold)}
+#hint{font-size:14px}.flex{display:flex;align-items:center;gap:14px;flex-wrap:wrap}#memo{margin-top:8px;resize:vertical;font-size:15px}#finish{margin-top:24px}
+#last{background:var(--wash);padding:20px;margin:18px 0;color:var(--deep)}.copy{font-size:14px;padding:13px 0;color:var(--muted);line-height:1.75}
+#playhead{height:4px;margin:10px 0 0}#send{font-size:18px}button.primary{min-width:120px}
+#notice{color:#a13f20;font-weight:bold}.row .status{white-space:nowrap}#count,#tag{font-weight:700;color:var(--teal)}
+.tools button{flex:none}.tagline{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.tagline span{font-size:14px;color:var(--muted)}
+@media(max-width:655px){.parts div{gap:5px 10px;flex-wrap:wrap}.parts span{order:3;flex-basis:100%}.parts b{font-size:16px}.fields{grid-template-columns:1fr 1fr}.fields label:last-child{grid-column:1/-1}.splash{margin-top:0}.stars{gap:4px}.stars button{padding:4px;min-height:38px}.fiver{grid-template-columns:58px 44px 1fr;gap:6px}.options button{padding:6px 3px}.pair{gap:8px}.pair button{font-size:16px}.bottom{flex-wrap:wrap}.scale span{font-size:12px}.guide{font-size:14px}#volume{width:80px}}
+</style></head><body>
+<main><noscript>請先完整解壓縮，再用 Chrome 或 Edge 開啟本頁並允許 JavaScript。</noscript>
+<section id="intro" class="splash">
+<div class="brand"><span class="signal" aria-hidden="true"><i style="height:8px"></i><i style="height:18px"></i><i style="height:27px"></i><i style="height:14px"></i><i style="height:22px"></i><i style="height:11px"></i></span>ASAS　/　FINAL PROJECT</div>
+<h1>哪個版本最像參考音？</h1>
+<p class="guide">共 24 題，請預留約 20–30 分鐘。找個安靜的地方、戴好耳機，先把音量調低。完成前請獨立作答，先別看分析資料或討論結果。</p>
+<div class="parts">
+<div><b>雙版本比較</b><span>選 A、B 或兩者相近</span><strong>9 題</strong></div>
+<div><b>五點相似度</b><span>每題 7 個版本，逐一評 1–5 分</span><strong>7 題</strong></div>
+<div><b>百分制相似度</b><span>每題 6 個版本，逐一評 0–100 分</span><strong>8 題</strong></div>
+</div>
+<form id="start"><div class="fields"><label>個人代號<input type="text" id="who" required maxlength="16" pattern="[A-Za-z][A-Za-z0-9_]{0,15}" placeholder="例如 P01" autocomplete="off" title="英文字母開頭，限英數字及底線，最多 16 碼"></label>
+<label>播放設備<select required id="device"><option value="">請選擇</option><option value="headphones">耳機</option><option value="speakers">喇叭</option><option value="other">其他</option></select></label>
+<label>曾看過這批方法對照嗎？<select required id="seen"><option value="">請選擇</option><option value="no">未看過</option><option value="yes">看過部分或全部</option><option value="unsure">不確定</option></select></label></div>
+<div class="console"><p>每題先聽參考音，再比較音高、節奏和音色。只評和參考音有多像，可以同分，也可以重聽。</p><p class="note">每人使用不同代號。作答只留在本機，完成後請下載一份 CSV 回傳給統整者。</p></div>
+<div class="tools" style="margin-top:18px"><button class="primary" type="submit">開始聽測　→</button><button type="button" id="restore" class="link">從進度備份繼續</button></div>
+</form><div id="existing" hidden><div class="console"><p id="pending"></p></div><div class="tools" style="margin-top:14px"><button class="primary" id="resume">繼續作答</button><button class="link" id="recover">載入另一份備份</button><button class="link" id="fresh">更換作答者</button></div></div>
+<p class="copy">請將本頁和 audio 資料夾放在一起。中途休息時，建議下載進度備份。若更換檔案位置或瀏覽器，可用備份接續。</p>
+<input type="file" id="load" accept=".json" hidden></section>
+<section id="run" hidden>
+<div class="tagline"><span>ASAS　/　<span id="user"></span></span><span id="count"></span></div>
+<div class="bar"><h1 id="title"></h1><b id="tag"></b></div><div id="pos"></div>
+<p class="guide" id="guide"></p>
+<div class="console"><div class="tools"><div class="flex"><button id="reference" class="primary" data-n="0">▶ 參考音</button><button id="stop">停止</button><span id="now" aria-live="polite"></span></div><div class="flex"><label><input type="checkbox" id="loop"> 循環</label><label>音量<input type="range" id="volume" value="55" min="1" max="100"></label></div></div>
+<progress id="playhead" value="0" max="1" aria-label="音訊播放進度"></progress><div id="error" role="alert"></div></div>
+<div id="questions"></div>
+<div class="footer"><button id="prev">← 上一題</button><span id="hint" aria-live="polite"></span><button id="next" class="primary">下一題 →</button></div>
+<details style="margin-top:16px" id="notes"><summary>記下這題聽到的差異（選填）</summary><textarea id="memo" maxlength="240" rows="2" placeholder="例如 B 的尾音比較短，第二聲有雜音。"></textarea></details>
+<div class="bottom"><span id="saved" role="status"></span><div class="flex"><button class="link" id="backup">下載進度備份</button><button class="link" id="home">暫停並返回</button></div></div>
+</section>
+<section class="splash" id="finish" hidden><h1>24 題已完成</h1><p class="guide">請下載 CSV 並交給統整者。完成下載後即可關閉本頁，資料不會自動上傳。</p><div id="last"></div><div class="tools"><button class="primary" id="send">下載完整結果 CSV</button><button class="link" id="exit">返回首頁</button></div><p class="copy">若需重傳，請使用同一份結果。所有人交卷後再開啟團隊包的分析頁。</p></section>
+<p id="notice" role="alert"></p></main>
+<script>
+'use strict';
+const BANK=[{"id":"C01","kind":"five","ref":"audio/521727eb34bd5cbc.mp3","items":["audio/08820c3dda9402a1.mp3","audio/78c529b174bb2f86.mp3","audio/af7c1a46d48f0ca3.mp3","audio/5e6e4895635b395c.mp3","audio/1cacd8d81179176f.mp3","audio/7b3aef995378f8bc.mp3","audio/f08b98cb5cad818d.mp3"]},{"id":"C02","kind":"five","ref":"audio/32f9d50612578dd1.mp3","items":["audio/2662988f6719f558.mp3","audio/4dd94c5723c3923b.mp3","audio/2ef460c0d38673a0.mp3","audio/15b490dfd28ae805.mp3","audio/f0833e469d6d5cef.mp3","audio/7ec591de5268218c.mp3","audio/924f8e3ece63e295.mp3"]},{"id":"C03","kind":"five","ref":"audio/c6776a6daf890f0a.mp3","items":["audio/2a2cd22feed8894a.mp3","audio/c208f0327f5222a2.mp3","audio/4ed5046c149845bf.mp3","audio/67808fe9c9e8a4b8.mp3","audio/40cb73da86f3d0cc.mp3","audio/710240122545749e.mp3","audio/1038a31dfdaa5f1c.mp3"]},{"id":"C04","kind":"five","ref":"audio/95a80632eb380c4f.mp3","items":["audio/af405ad60d76ec38.mp3","audio/29c88ad7d15e2354.mp3","audio/f8a3631cd2717163.mp3","audio/bde6fdabcff79dc5.mp3","audio/53a7619c40cf3027.mp3","audio/8eb0fa3b2033bb2d.mp3","audio/be8dede719b4a8a2.mp3"]},{"id":"C05","kind":"five","ref":"audio/32b62cf7063042e3.mp3","items":["audio/b04f83474624fadd.mp3","audio/168ff53226c661cb.mp3","audio/5126ae3adc60581c.mp3","audio/07461f46fba31da3.mp3","audio/76c7b166bba227b4.mp3","audio/9bd4488f3dfc3380.mp3","audio/55c91037c4d2d1cc.mp3"]},{"id":"C06","kind":"five","ref":"audio/d8ee8ac5ef6b27b6.mp3","items":["audio/4abb81d577351bfc.mp3","audio/d75c1d1fab79d182.mp3","audio/88bad907faf7e17b.mp3","audio/4f5a3a82f8c5d40c.mp3","audio/c3faf64f766f3b22.mp3","audio/b6136bd872365efa.mp3","audio/db6b6ec4055722ce.mp3"]},{"id":"C07","kind":"five","ref":"audio/6675b3d28bbf2207.mp3","items":["audio/2d67764702144645.mp3","audio/215be319be23b41d.mp3","audio/b2424e5324fd3eef.mp3","audio/fa202c22021330d6.mp3","audio/7018d6e1814af3d4.mp3","audio/82e0d09dfff52ae7.mp3","audio/ded42e4ff718d1de.mp3"]},{"id":"T01","kind":"hundred","ref":"audio/833502f29307dd73.wav","items":["audio/495e07e68b5ea287.wav","audio/833502f29307dd73.wav","audio/89b7b57df551e062.wav","audio/b01d6ad3ad3e449b.wav","audio/96991e03ea3c7ec7.wav","audio/1573c8d3bd7b60d3.wav"]},{"id":"T02","kind":"hundred","ref":"audio/6bbcc2b39c669516.wav","items":["audio/a7ef07f38cd56338.wav","audio/8d1e2ac916fff7c0.wav","audio/6bbcc2b39c669516.wav","audio/9f5c84a92bff77ee.wav","audio/af6afb393323ae75.wav","audio/241cde06e4c79c91.wav"]},{"id":"T03","kind":"hundred","ref":"audio/ca01c400b5242580.wav","items":["audio/f682e9d9bb2ce4fa.wav","audio/af5ebcdfab5664ac.wav","audio/e2169f77d0beb634.wav","audio/ca01c400b5242580.wav","audio/cbc4fd6d47d3d8c1.wav","audio/8e89f4e475f1b71e.wav"]},{"id":"T04","kind":"hundred","ref":"audio/58e7bf5ae7b0d579.wav","items":["audio/c61742a0122f462a.wav","audio/72478a3a34d77f6d.wav","audio/09beb28348edd13f.wav","audio/869d43951c5c8d13.wav","audio/58e7bf5ae7b0d579.wav","audio/c4d5a663ee220e61.wav"]},{"id":"T05","kind":"hundred","ref":"audio/c974315a9ebdb166.wav","items":["audio/db5fd1e9022c085f.wav","audio/afcbb80a1c6b0189.wav","audio/e21b49cef43f0504.wav","audio/97f4d092cec94260.wav","audio/c974315a9ebdb166.wav","audio/f83ec18886cf30c5.wav"]},{"id":"T06","kind":"hundred","ref":"audio/0f920e4ca694eddd.wav","items":["audio/62b5a9b4549ca052.wav","audio/04487c626389278e.wav","audio/41c6ff2e469547c4.wav","audio/0f920e4ca694eddd.wav","audio/daf6bd3a42e5c484.wav","audio/37148b449d98f193.wav"]},{"id":"T07","kind":"hundred","ref":"audio/082d47ec236fc9e7.wav","items":["audio/0751926ce488740d.wav","audio/2602bfefc4fd055b.wav","audio/9c2b256a6ba11efe.wav","audio/bf875bfb3e7d155b.wav","audio/1600b3b7930c66a6.wav","audio/082d47ec236fc9e7.wav"]},{"id":"T08","kind":"hundred","ref":"audio/6989592a43ba3325.wav","items":["audio/43911f9b54dc0c80.wav","audio/be4a8e947db98dc3.wav","audio/2fe7804b29a3aac5.wav","audio/14d91245328288b3.wav","audio/d9d283bd7088330a.wav","audio/6989592a43ba3325.wav"]},{"id":"F01","kind":"pair","ref":"audio/7d3294c63d50fc8d.wav","items":["audio/4282b913ee3c648f.wav","audio/318bad30ddadf40a.wav"]},{"id":"F02","kind":"pair","ref":"audio/e856213b36709df7.wav","items":["audio/e448211af78d4f4e.wav","audio/2d6948c93a8d06ac.wav"]},{"id":"F03","kind":"pair","ref":"audio/e239622d5e79d2c9.wav","items":["audio/ba7d26a1ebf8f252.wav","audio/1a7a40b9db5e3841.wav"]},{"id":"H01","kind":"pair","ref":"audio/a47ce0c3b8ce4a58.wav","items":["audio/4e7e1db3ef29db3e.wav","audio/8199a7ded860debf.wav"]},{"id":"H02","kind":"pair","ref":"audio/c6b4a1abc7a47c4d.wav","items":["audio/4432109dda6a7e6b.wav","audio/0ea7bb3ec8b27503.wav"]},{"id":"I01","kind":"pair","ref":"audio/ccf48fdbd5d3be4b.wav","items":["audio/3c55f7fe41fb83be.wav","audio/d0c47d3d9645ca01.wav"]},{"id":"I02","kind":"pair","ref":"audio/d2ce61016658b723.wav","items":["audio/6f19dfefea75b1b3.wav","audio/468bbdd118f608a1.wav"]},{"id":"I03","kind":"pair","ref":"audio/141e636cd6a3762e.wav","items":["audio/bfa8ce5eb30ed758.wav","audio/ded1b92432a1739d.wav"]},{"id":"I04","kind":"pair","ref":"audio/a4fd4e49be7568ad.wav","items":["audio/930f7475ae992e28.wav","audio/8d31c3d0ddaedfad.wav"]}], protocol='ASAS24_v1', key='asas-team-24-v1', $=id=>document.getElementById(id);
+const map=Object.fromEntries(BANK.map(b=>[b.id,b])),abc='ABCDEFG',same=(a,b)=>[...a].sort().join(',')===[...b].sort().join(',');
+const rowCount=t=>t.kind==='pair'?Number(!!t.choice):t.scores.filter(x=>x!==null).length;
+const complete=t=>rowCount(t)===(t.kind==='pair'?1:t.order.length);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const validScore=(x,k)=>Number.isInteger(x)&&(k==='five'?x>=1&&x<=5:x>=0&&x<=100);
+const isID=s=>typeof s==='string'&&/^[A-Z][A-Z0-9_]{0,15}$/.test(s);
+const iso=()=>new Date().toISOString();
+let state,playing=null,current=-1,block=false;
+function check(s){
+ if(!s||s.protocol!==protocol||!isID(s.listener)||!/^[0-9a-f]{24}$/.test(s.sid)||!['speakers','headphones','other'].includes(s.device)||!['no','yes','unsure'].includes(s.seen)||!Number.isFinite(Date.parse(s.start))||!Number.isInteger(s.idx)||s.idx<0||s.idx>23||!same(s.trials.map(t=>t.id),Object.keys(map)))throw Error();
+ for(let t of s.trials){
+ const q=map[t.id],n=q.items.length;
+ if(t.kind!==q.kind||!same(q.items,t.order)||t.plays.length!==n+1||!t.plays.every(x=>Number.isInteger(x)&&x>=0)||t.scores.length!==n||!t.scores.every((x,j)=>x===null||(t.kind!=='pair'&&validScore(x,t.kind)&&t.plays[0]&&t.plays[j+1]))||!(t.choice===''||(t.kind==='pair'&&['A','B','tie'].includes(t.choice)&&t.plays.every(x=>x>0)))||typeof t.memo!=='string'||t.memo.length>240)throw Error();
+ }
+ if(s.end&&(!s.trials.every(complete)||!Number.isFinite(Date.parse(s.end))))throw Error();
+ return s
+}
+function save(){try{localStorage.setItem(key,JSON.stringify(state));$('saved').textContent='進度已暫存於此瀏覽器。'}catch(e){$('saved').textContent='瀏覽器無法暫存，請下載進度備份。'}}
+function stop(){
+ if(playing){playing.pause();playing.onended=null;playing.ontimeupdate=null;playing=null}
+ current=-1;$('now').textContent='';$('playhead').value=0;document.querySelectorAll('.live').forEach(b=>b.classList.remove('live'))
+}
+function show(name){stop();$('notice').textContent='';for(let n of ['intro','run','finish'])$(n).hidden=n!==name;window.scrollTo(0,0)}
+function intro(){
+ show('intro');$('start').hidden=!!state;$('existing').hidden=!state;
+ if(state){$('pending').textContent=state.listener+'　·　'+state.trials.filter(complete).length+' / 24 題完成'+(state.end?'，已鎖定，可重新下載結果。':'，可接續作答。');$('resume').textContent=state.end?'下載已完成的結果':'繼續作答'}
+}
+$('start').onsubmit=e=>{
+ e.preventDefault();const listener=$('who').value.toUpperCase();if(!isID(listener))return;
+ const trials=shuffle(['pair','five','hundred']).flatMap(k=>shuffle(BANK.filter(t=>t.kind===k))).map(t=>({id:t.id,kind:t.kind,order:shuffle(t.items),plays:Array(t.items.length+1).fill(0),scores:Array(t.items.length).fill(null),choice:'',memo:''}));
+ const sid=Array.from(crypto.getRandomValues(new Uint8Array(12)),v=>v.toString(16).padStart(2,'0')).join('');
+ state={protocol,listener,sid,device:$('device').value,seen:$('seen').value,start:iso(),end:'',trials,idx:0};save();render()
+};
+$('fresh').onclick=()=>{if(confirm('請確認已下載結果或進度備份。清除目前這份暫存並更換作答者？')){try{localStorage.removeItem(key)}catch{}state=null;$('start').reset();intro()}};
+$('restore').onclick=$('recover').onclick=()=>$('load').click();
+$('load').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';try{if(f.size>100000)throw Error();const next=check(JSON.parse(await f.text()));if(state&&!confirm('載入 '+next.listener+' 的備份會取代本機進度，確定繼續？'))return;state=next;save();render()}catch{$('notice').textContent='無法載入。請選本套件下載的完整 JSON 進度備份。'}};
+function download(name,data,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+$('backup').onclick=()=>download('ASAS_progress_'+state.listener+'_'+(state.idx+1)+'.json',JSON.stringify(state),'application/json');
+$('exit').onclick=$('home').onclick=intro;$('resume').onclick=()=>render();
+const getTrial=()=>state.trials[state.idx];
+function update(){
+ let t=getTrial(),r=t.plays[0]>0,pair=t.kind==='pair',ok=complete(t);
+ $('count').textContent='已完成 '+state.trials.filter(complete).length+' / 24 題';
+ $('pos').innerHTML=state.trials.map((x,j)=>'<i class="'+(j===state.idx?'current':complete(x)?'filled':'')+'"></i>').join('');
+ document.querySelectorAll('#questions [data-n]').forEach(b=>{b.disabled=!r;let i=+b.dataset.n;b.textContent=(t.plays[i]?'✓ ':'▶ ')+(pair?'版本 ':'')+abc[i-1]});
+ document.querySelectorAll('#questions .row').forEach((div,j)=>{
+ let ready=r&&t.plays[j+1]>0,v=t.scores[j];div.classList.toggle('rated',v!==null);
+ div.querySelector('.status').textContent=v!==null?'已評分':ready?'待評分':'未聽完';
+ div.querySelectorAll('input,[data-score]').forEach(el=>{el.disabled=!ready;if(el.dataset.score)el.setAttribute('aria-pressed',+el.dataset.score===v)});
+ });
+ document.querySelectorAll('[data-choice]').forEach(b=>{b.disabled=!t.plays.every(x=>x>0);b.setAttribute('aria-pressed',t.choice===b.dataset.choice)});
+ $('next').disabled=!ok;$('prev').disabled=state.idx===0;
+ $('hint').textContent=ok?(state.idx===23?'鎖定後可下載結果。':'可重聽或修改作答。'):!r?'請先聽完參考音。':pair?(t.plays.every(x=>x>0)?'請選出較相似的版本。':'請依序聽完 A 和 B。'):'已評 '+rowCount(t)+' / '+t.order.length+' 個版本';
+ save()
+}
+function play(n){
+ let t=getTrial();if(n&& !t.plays[0])return;
+ if(current===n){stop();return}stop();$('error').textContent='';
+ const a=new Audio(n?t.order[n-1]:map[t.id].ref);current=n;playing=a;a.volume=+$('volume').value/100;
+ let credited=false;
+ const credit=()=>{if(credited||playing!==a)return;credited=true;t.plays[n]++;update()};
+ const fail=()=>{if(playing!==a)return;stop();$('error').textContent='音訊開啟失敗。請先完整解壓縮，保留 audio 資料夾，再用 Chrome 或 Edge 開啟。'};
+ a.onplaying=()=>{if(playing!==a)return;$('now').textContent='播放中　'+(n?abc[n-1]:'參考音');document.querySelector('[data-n="'+n+'"]').classList.add('live')};
+ a.ontimeupdate=()=>{if(playing!==a||!(a.duration>0))return;$('playhead').value=a.currentTime/a.duration;if(a.currentTime>=Math.min(1,a.duration))credit()};
+ a.onended=()=>{if(playing!==a)return;credit();if($('loop').checked){a.currentTime=0;a.play().catch(fail)}else stop()};
+ a.onerror=fail;a.play().catch(fail)
+}
+$('stop').onclick=stop;$('volume').oninput=()=>{if(playing)playing.volume=+$('volume').value/100};
+$('reference').onclick=()=>play(0);
+function render(){
+ if(state.end){show('finish');$('last').textContent=state.listener+'　·　24 題　·　97 筆相似度評分與 9 次雙版本比較';return}
+ show('run');const t=getTrial(),kind=t.kind,pair=kind==='pair',five=kind==='five',block=state.trials.filter(x=>x.kind===kind);
+ $('user').textContent=state.listener;$('title').textContent=pair?'雙版本比較':five?'五點相似度':'百分制相似度';
+ $('tag').textContent='本區 '+(block.indexOf(t)+1)+' / '+block.length;
+ $('guide').textContent='先聽參考音，每段至少播放 1 秒，短音請聽完。'+(pair?'比較哪個版本更接近參考音。':'逐一評估每個版本和參考音有多像，可給同分。');
+ $('error').textContent='';$('memo').value=t.memo;$('notes').open=!!t.memo;
+ let html='';
+ if(pair){
+ html='<div class="pair"><button data-n="1"></button><button data-n="2"></button></div><h2>哪個版本更接近參考音？</h2><div class="options"><button data-choice="A">版本 A</button><button data-choice="tie">兩者相近</button><button data-choice="B">版本 B</button></div>'
+ }else{
+ html='<div class="scorehead"><b>相似度</b><span class="note">'+(five?'點選分數':'拖曳滑桿或輸入整數')+'</span></div><div class="scale">'+(five?'<span>1　完全不同</span><span>3　部分相似</span><span>5　非常相似</span>':'<span>0　完全不同</span><span>25　少部分</span><span>50　一半</span><span>75　大致</span><span>100　聽不出差異</span>')+'</div>';
+ t.order.forEach((_,j)=>{
+ const v=t.scores[j],label=abc[j];
+ html+='<div class="row '+(five?'fiver':'')+'"><button class="play" data-n="'+(j+1)+'"></button><span class="status"></span>';
+ if(five)html+='<div class="stars">'+[1,2,3,4,5].map(v=>'<button data-score="'+v+'" aria-label="'+label+' 給 '+v+' 分">'+v+'</button>').join('')+'</div>';
+ else html+='<input class="rating" type="range" min="0" max="100" value="'+(v??50)+'" aria-label="'+label+' 相似度"><input type="number" min="0" max="100" step="1" inputmode="numeric" value="'+(v??'')+'" placeholder="—" aria-label="'+label+' 分數">';
+ html+='</div>'
+ })}
+ $('questions').innerHTML=html;
+ document.querySelectorAll('#questions [data-n]').forEach(b=>b.onclick=()=>play(+b.dataset.n));
+ document.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{t.choice=b.dataset.choice;update()});
+ document.querySelectorAll('.row').forEach((div,j)=>{
+  div.querySelectorAll('[data-score]').forEach(b=>b.onclick=()=>{t.scores[j]=+b.dataset.score;update()});
+  if(five)return;
+  const slider=div.querySelector('.rating'),num=div.querySelector('[type=number]');
+  const set=v=>{t.scores[j]=v;update()};
+  slider.oninput=()=>{num.value=slider.value;set(+num.value)};
+  slider.onclick=()=>{if(t.scores[j]===null)slider.oninput()};
+  num.oninput=()=>{let val=num.valueAsNumber,ok=validScore(val,kind);if(ok)slider.value=val;set(ok?val:null)};
+ });
+ $('next').textContent=state.idx===23?'鎖定並完成':state.trials[state.idx+1].kind!==kind?'下一區 →':'下一題 →';update()
+}
+$('memo').oninput=()=>{getTrial().memo=$('memo').value;save()};
+$('prev').onclick=()=>{if(state.idx>0){state.idx--;render()}};
+$('next').onclick=()=>{
+ if(!complete(getTrial()))return;
+ stop();
+ if(state.idx===23){
+ let missing=state.trials.findIndex(t=>!complete(t));if(missing>=0){state.idx=missing;render();return}
+ if(!confirm('24 題都已完成。確定鎖定結果？鎖定後就不能改分。'))return;
+ state.end=iso();save()
+ }else state.idx++;
+ render()
+};
+const safe=x=>/^[\s]*[=+@-]/.test(x)?"'"+x:x;
+$('send').onclick=()=>{
+ if(!check(state).end)return;
+ const rows=[['protocol','listener','session','device','exposure','started_utc','finished_utc','position','id','scale','label','token','plays','ref_plays','score','choice','memo']];
+ state.trials.forEach((t,i)=>t.order.forEach((p,j)=>rows.push([protocol,state.listener,state.sid,state.device,state.seen,state.start,state.end,i+1,t.id,t.kind,abc[j],p.split('/')[1],t.plays[j+1],t.plays[0],t.scores[j]??'',t.choice,safe(t.memo.replace(/[\r\n\t]+/g,' '))])));
+ const csv=rows.map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n');
+ download('ASAS24_'+state.listener+'_'+state.sid.slice(0,8)+'.csv','\ufeff'+csv+'\r\n','text/csv;charset=utf-8')
+};
+try{let old=localStorage.getItem(key);if(old)state=check(JSON.parse(old))}catch{}
+intro();
+</script></body></html>

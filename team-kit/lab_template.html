@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>合成參數試聽與比較｜ASAS</title>
+<style>
+:root{--ink:#162d4b;--teal:#00766e;--deep:#005c58;--muted:#526783;--line:#d7e0ed;--wash:#eef8f6;--gold:#df9a27}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#fff;font:16px/1.6 "Segoe UI","Microsoft JhengHei","Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+body:before{display:block;content:"";height:5px;background:linear-gradient(90deg,#193765 0 58%,#007c79 58% 91%,#df9a27 91%)}
+main{width:min(1020px,92%);margin:clamp(15px,3.4vh,36px) auto 28px}
+h1,h2,h3,p{margin:0;line-height:1.45}h1{font-size:clamp(24px,3.2vw,32px);letter-spacing:-.02em}
+h2{font-size:19px}a{color:var(--deep);text-underline-offset:3px}a:hover{color:var(--ink)}
+button,input,select,textarea{font:inherit;color:inherit;accent-color:var(--teal);margin:0}
+button,select,textarea{min-height:42px;background:#fff;border:1px solid #bbcadd;border-radius:7px;padding:6px 14px;line-height:1.4}
+button,select{font-weight:600;cursor:pointer;touch-action:manipulation}
+button:enabled:hover,select:hover{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+button:disabled{color:#77869b;background:#f5f7fb;border-color:var(--line);cursor:default}
+button.primary:enabled,button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+button.primary:enabled:hover,button[aria-pressed=true]:hover{background:var(--deep)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.bar,.tools,.transport,.foot{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap}
+.guide{margin:9px 0 16px;color:var(--muted);line-height:1.65;font-size:15px}
+.console{border-top:3px solid var(--teal);padding:14px 17px;background:var(--wash);border-radius:4px}
+.tools{flex-wrap:nowrap}.tools select{min-width:0;flex:1}
+.transport{margin-top:12px}.transport audio{flex:1 0 245px;min-width:0;height:42px}
+.transport label{display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-size:14px}
+input[type=checkbox]{width:18px;height:18px}
+.note,summary,.bar a,.foot{font-size:14px;color:var(--muted)}
+#source{margin-top:7px;overflow-wrap:anywhere}
+#now{font-weight:700;min-width:8em}
+#error,.warn{color:#973c22;font-size:14px}
+#error:not(:empty){margin-top:8px}
+.models{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:20px 0 12px}
+.panel{min-width:0}.panel h2{margin-bottom:6px}
+.panel h2 small{font-size:14px;color:var(--muted);font-weight:500;margin-left:10px;white-space:nowrap}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:6px 7px;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead{background:#edf3fa;color:#26456d;font-size:13px}
+button.sample{min-width:86px;padding:5px 8px;min-height:37px}
+.sample svg{width:12px;height:12px;fill:currentColor;margin-right:5px}
+tr.active{background:var(--wash);box-shadow:inset 3px 0 var(--teal)}
+td:last-child,th:last-child{text-align:center;width:45px}
+td label{display:flex;justify-content:center;align-items:center;min-height:37px;cursor:pointer}
+input[type=checkbox].choice{width:20px;height:20px;cursor:pointer}
+.plot{display:inline-flex;align-items:center;justify-content:flex-end;gap:8px}
+.track{width:clamp(32px,5vw,60px);height:6px;background:#dbe5ef;border-radius:3px;overflow:hidden}
+.track span{display:block;height:100%;background:#597ba4;border-radius:3px}
+tr.active .track span{background:var(--teal)}
+.num{min-width:3em}
+.definition{margin:7px 0 0}
+summary{cursor:pointer;color:var(--deep);font-weight:600;padding:7px 0}
+details p{line-height:1.7;margin-bottom:5px}
+.record{border-top:1px solid var(--line);margin-top:12px;padding-top:15px}
+#decision{color:var(--deep);font-size:15px}
+textarea{display:block;width:100%;min-height:68px;resize:vertical;padding:10px 12px;background:#fbfcfe;margin:9px 0 11px}
+.foot{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+.foot span{display:flex;flex-wrap:wrap;gap:8px 17px}
+@media(max-width:960px){.track{display:none}.models{gap:15px}td,th{padding:6px 4px}.tools,.transport{gap:8px}}
+@media(max-width:780px){
+ main{width:94%}.models{grid-template-columns:1fr;gap:17px;margin-top:15px}.track{display:block;width:clamp(30px,18vw,125px)}
+ h2{font-size:18px}.console{padding:10px}.guide{font-size:14px}.tools select{flex-basis:100%;order:-1}
+ .tools{flex-wrap:wrap}.tools button{padding:6px 10px;flex:1}.transport audio{flex-basis:100%;order:3}
+ .transport #ref{min-width:0;padding:6px 10px}#now{min-width:0;font-size:14px}
+ td,th{padding:5px 7px}.foot,.note{font-size:13px}
+}
+@media(max-width:470px){
+ .track{display:none}.bar{gap:5px}.bar a{font-size:13px}td,th{padding:5px 3px}
+ button.sample{min-width:75px;padding:5px 6px}td{font-size:14px}th{font-size:12px}
+ .panel h2 small{margin-left:6px;font-size:13px}.transport label{font-size:13px;gap:4px}
+ #save{width:100%;margin-top:6px}.panel h2{font-size:17px}
+}
+</style>
+</head>
+<body>
+<main>
+ <header class="bar"><h1>合成參數試聽與比較</h1><a href="../START.html">返回實驗入口</a></header>
+ <p class="guide">完成盲聽後再使用這一頁。先調低音量，播放原音，再點選不同的 K 或 p 試聽。各方法可勾選一個建議值，記下增加參數後聽得出的變化。</p>
+ <noscript>請完整解壓縮，再用允許 JavaScript 的瀏覽器開啟此頁。</noscript>
+ <section class="console" aria-label="選段與播放">
+  <div class="tools">
+   <button id="prev">上一段</button><select id="clip" aria-label="選擇錄音片段"></select><button id="next">下一段</button>
+  </div>
+  <div class="transport">
+   <button id="ref" class="sample" aria-pressed="true">播放原音</button>
+   <span id="now" role="status">原音</span>
+   <audio id="player" controls preload="metadata" aria-label="目前版本播放器"></audio>
+   <label><input id="repeat" type="checkbox">循環</label>
+   <label title="切換同一段的版本時沿用播放位置"><input id="sync" type="checkbox">接續切換</label>
+  </div>
+  <p id="source" class="note"></p>
+  <p id="error" role="alert"></p>
+ </section>
+ <section class="models" aria-label="各設定量測結果">
+  <div class="panel"><h2>加法合成<small>組員 A · 自由選峰數 K</small></h2><div id="add"></div></div>
+  <div class="panel"><h2>減法合成<small>組員 B · 白噪聲 LPC 階數 p</small></h2><div id="sub"></div></div>
+ </section>
+ <p class="note" id="stats"></p>
+ <details class="definition">
+  <summary>怎麼比較重建品質和參數成本？</summary>
+  <p class="note">LSD 是對數頻譜距離，SC 是頻譜收斂誤差，兩者越小代表頻譜越接近同段原音。橫條按本段所有設定中最大的 LSD 等比例繪製。可以留意指標下降時，音高、雜音或節奏是否真的改善。</p>
+  <p class="note">成本以每個有效音框的參數數量估算。加法至多 3K 個，減法為 p + 1 個。組員 C 可對照原音的頻譜平坦度與前五峰功率占比，觀察能量越集中的片段，能否用更少的正弦波重建。兩個特徵都取各音框的中位數。</p>
+  <p class="note">各段長 3 秒，44.1 kHz 單聲道，同段各版本的 RMS 已配平。各階數共用同段白噪聲。這組實驗用固定條件重新合成，部分音檔的取樣區間、激勵或處理方式與第一階段不同，請分開報告。</p>
+ </details>
+ <section class="record" aria-labelledby="notes-heading">
+  <div class="bar"><h2 id="notes-heading"><label for="notes">本段的建議與理由</label></h2><strong id="decision" role="status"></strong></div>
+  <textarea id="notes" rows="2" maxlength="1500" placeholder="例如，從哪個設定開始不再明顯改善？哪一段仍有金屬聲、漏音或失去脈衝節奏？"></textarea>
+  <div class="bar"><div><b id="progress"></b><p class="note" id="saveState" role="status"></p></div><button id="save" class="primary">匯出建議 CSV</button></div>
+ </section>
+ <footer class="foot"><span><a href="sweep.csv" download>完整量測 CSV</a><a href="sources.csv" download>選段與來源 CSV</a><a href="README.md">重跑與指標說明</a></span>建議僅供小組討論，請與盲聽結果分開保存。</footer>
+</main>
+<script type="application/json" id="sweep">__SWEEP__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const rows=JSON.parse($('sweep').textContent);
+const families=['additive','subtractive'];
+const animals={rooster:'公雞',hen:'母雞',crow:'烏鴉',crickets:'蟋蟀',frog:'青蛙',dog:'狗',cat:'貓',pig:'豬',sheep:'羊'};
+const groupNames={birds:'鳥類',rhythmic:'節律聲',mammals:'哺乳類'};
+const extra={R01:' 4.5 kHz',R02:' 5 kHz',R03:' 2.35 kHz'};
+const refs=rows.filter(r=>r.model==='REF');
+const audio=$('player');
+const pct=n=>(100*Number(n)).toFixed(1)+'%';
+const dec=(n,d=2)=>Number(n).toFixed(d);
+const label=r=>r.model==='REF'?'原音':(r.family==='additive'?'K = ':'p = ')+r.param;
+const title=r=>r.id+'　'+groupNames[r.group]+' · '+animals[r.animal]+(extra[r.id]||'')+'　'+r.file;
+const lookup=(id,model)=>rows.find(r=>r.id===id&&r.model===model);
+const icon='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 0L11 6L1 12Z"/></svg>';
+// Give reruns with different data independent local drafts, even in shared file:// storage.
+let hash=2166136261;
+for(const ch of JSON.stringify(rows)) hash=Math.imul(hash^ch.charCodeAt(0),16777619)>>>0;
+const key='asas-lab-v1-'+hash.toString(16);
+let drafts={},index=0,active=null,playToken=0;
+try{
+ const state=JSON.parse(localStorage.getItem(key));
+ if(state&&state.drafts) {
+  for(const r of refs) {
+   const saved=state.drafts[r.id]||{},entry={note:typeof saved.note==='string'?saved.note:''};
+   for(const f of families) if(lookup(r.id,saved[f])?.family===f)entry[f]=saved[f];
+   drafts[r.id]=entry;
+  }
+  index=Math.max(0,refs.findIndex(r=>r.id===state.id));
+ }
+}catch{}
+for(const r of refs) {
+ drafts[r.id]??={note:''};
+ $('clip').add(new Option(title(r),r.id));
+}
+function draft(){return drafts[refs[index].id]}
+function remember(){
+ try{
+  localStorage.setItem(key,JSON.stringify({drafts,id:refs[index].id}));
+  $('saveState').className='note';
+  $('saveState').textContent='本機暫存已更新。請匯出全部片段的建議後交給組員。';
+ }catch{
+  $('saveState').className='warn';
+  $('saveState').textContent='瀏覽器無法暫存。請在離開前匯出 CSV。';
+ }
+}
+function review(){
+ const d=draft();
+ document.querySelectorAll('.choice').forEach(c=>c.checked=d[c.dataset.family]===c.value);
+ $('decision').textContent=families.map(f=>d[f]?label(lookup(refs[index].id,d[f])):(f==='additive'?'K 未選':'p 未選')).join('　·　');
+ const entries=Object.values(drafts);
+ const counts=families.map(f=>entries.filter(t=>t[f]).length);
+ $('progress').textContent='已選 K '+counts[0]+' / '+refs.length+' 段　·　已選 p '+counts[1]+' / '+refs.length+' 段';
+ $('save').disabled=!entries.some(t=>t.additive||t.subtractive||t.note.trim());
+ remember();
+}
+function activate(row,play){
+ const token=++playToken;
+ const position=play&&$('sync').checked&&active!==row&&!audio.ended?audio.currentTime:0;
+ audio.pause();
+ $('error').textContent='';
+ active=row;
+ $('now').textContent=row.model==='REF'?'原音':(row.family==='additive'?'加法　':'減法　')+label(row);
+ $('ref').setAttribute('aria-pressed',row.model==='REF');
+ document.querySelectorAll('button[data-model]').forEach(b=>{
+  const match=b.dataset.model===row.model;
+  b.setAttribute('aria-pressed',match);
+  b.closest('tr').classList.toggle('active',match);
+ });
+ $('stats').textContent='目前版本　頻譜平坦度 '+dec(row.flatness,4)+'　·　前五峰功率 '+pct(row.tonality)+'　·　RMS '+dec(row.rms_dbfs,1)+' dBFS';
+ if(audio.getAttribute('src')!==row.wav||audio.error) audio.src=row.wav;
+ audio.currentTime=position;
+ if(play) audio.play().catch(err=>{
+  if(token===playToken&&err.name!=='AbortError') $('error').textContent='無法播放。請確認整包已解壓縮，且 audio 資料夾與本頁在同一層。';
+ });
+}
+function populate(root,family,batch,worst){
+ const prefix=family==='additive'?'K':'p';
+ const table=document.createElement('table');
+ table.setAttribute('aria-label',prefix+' 參數比較');
+ table.innerHTML='<thead><tr><th>點選試聽</th><th>LSD (dB)</th><th>SC</th><th>成本</th><th>建議</th></tr></thead>';
+ const body=table.createTBody();
+ for(const r of batch.filter(r=>r.family===family).sort((a,b)=>Number(a.param)-Number(b.param))){
+  const tr=body.insertRow();
+  const btn=document.createElement('button');
+  btn.className='sample';btn.dataset.model=r.model;
+  btn.innerHTML=icon;btn.append(label(r));
+  btn.setAttribute('aria-label','播放 '+label(r));
+  btn.onclick=()=>activate(r,true);
+  tr.insertCell().append(btn);
+  const cell=tr.insertCell();
+  cell.innerHTML='<span class="plot"><span class="track" aria-hidden="true"><span></span></span><span class="num"></span></span>';
+  cell.querySelector('.track span').style.width=(100*Number(r.lsd_db)/worst)+'%';
+  cell.querySelector('.num').textContent=dec(r.lsd_db);
+  tr.insertCell().textContent=dec(r.sc,3);
+  tr.insertCell().textContent=r.cost;
+  const holder=document.createElement('label'),box=document.createElement('input');
+  box.type='checkbox';box.className='choice';box.value=r.model;box.dataset.family=family;
+  box.setAttribute('aria-label','建議 '+label(r));
+  box.onchange=()=>{draft()[family]=box.checked?r.model:'';review()};
+  holder.append(box);tr.insertCell().append(holder);
+ }
+ $(root).replaceChildren(table);
+}
+function render(i){
+ index=i;
+ const r=refs[i],batch=rows.filter(t=>t.id===r.id);
+ $('clip').value=r.id;$('prev').disabled=i===0;$('next').disabled=i===refs.length-1;
+ $('source').textContent='原音 '+dec(r.start_s,3)+'–'+dec(r.end_s,3)+' 秒　·　頻譜平坦度 '+dec(r.flatness,4)+'　·　前五峰功率 '+pct(r.tonality)+'　·　'+r.active+' 個有效框';
+ const worst=Math.max(1e-8,...batch.map(t=>Number(t.lsd_db)));
+ populate('add','additive',batch,worst);
+ populate('sub','subtractive',batch,worst);
+ $('notes').value=draft().note;
+ activate(r,false);review();
+}
+function escapeCSV(x){
+ let s=String(x??'');
+ if(typeof x==='string'&&/^[\s\uFEFF]*[=+@\-]/.test(s)&&!/^[-+]?\d+(\.\d+)?$/.test(s))s="'"+s;
+ return '"'+s.replaceAll('"','""')+'"';
+}
+function exportCSV(){
+ const lines=[['run_id','id','group','animal','file','source','start_s','end_s','ref_flatness','ref_tonality','family','model','K','p','cost','lsd_db','sc','seed','wav','notes']];
+ for(const ref of refs){
+  const d=drafts[ref.id];
+  for(const f of families){
+   const r=lookup(ref.id,d[f]);
+   lines.push([key,ref.id,ref.group,ref.animal,ref.file,ref.source,ref.start_s,ref.end_s,ref.flatness,ref.tonality,f,r?.model,
+     f==='additive'?r?.param:'',f==='subtractive'?r?.param:'',r?.cost,r?.lsd_db,r?.sc,r?.seed,r?.wav,d.note]);
+  }
+ }
+ const text='\uFEFF'+lines.map(row=>row.map(escapeCSV).join(',')).join('\r\n')+'\r\n';
+ const url=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');
+ a.href=url;a.download='ASAS_lab_'+new Date().toISOString().replace(/[-:.]/g,'').slice(0,15)+'Z.csv';
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+audio.volume=.35;
+audio.onerror=()=>{$('error').textContent='載入音檔失敗。請重新完整解壓縮後開啟本頁。'};
+$('repeat').onchange=()=>audio.loop=$('repeat').checked;
+$('ref').onclick=()=>activate(refs[index],true);
+$('clip').onchange=()=>render($('clip').selectedIndex);
+$('prev').onclick=()=>render(index-1);
+$('next').onclick=()=>render(index+1);
+$('notes').oninput=()=>{draft().note=$('notes').value;review()};
+$('save').onclick=exportCSV;
+render(index);
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+﻿id,trial,group,original,A8,H12,N24,P24,HY,ref,best,min_sc,min_lsd,ab,ab_agrees,sc_concordant,sc_valid,lsd_concordant,lsd_valid
+T01,2,cat,Additive,58,92,0,56,38,74,H12,HY,HY,Additive,True,6,10,2,10
+T02,8,cat,Additive,33,59,0,47,85,80,HY,A8,HY,Additive,True,7,10,8,10
+T03,1,dog,Additive,55,52,37,0,93,84,HY,A8,HY,Additive,True,8,10,6,10
+T04,5,dog,Additive,42,0,14,0,76,76,HY,A8,HY,Additive,True,6,9,7,9
+T05,7,pig,Subtractive,0,0,25,0,57,73,HY,HY,HY,Subtractive,True,6,7,7,7
+T06,4,pig,Subtractive,0,0,37,0,9,73,N24,HY,HY,Subtractive,True,5,7,6,7
+T07,3,sheep,Subtractive,37,0,17,0,55,99,HY,HY,HY,Additive,False,9,9,6,9
+T08,6,sheep,Subtractive,7,15,0,0,27,74,HY,HY,HY,Additive,False,7,9,5,9

@@ -1,0 +1,101 @@
+<style>/* STYLES */</style>
+<div class="desk" id="desk" data-mode="O">
+  <div class="wrap">
+    <div class="heading">
+      <div class="brand">
+        <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><rect width="46" height="46" rx="12" fill="#0c726e"/><g stroke-width="3" stroke-linecap="round" stroke="#fff"><path d="M9 21v5m5-12v18m5-23v27m5-19v12m5-16v20m5-15v10m5-7v4"/></g></svg>
+        <div><div class="eyebrow">ASAS　/　MAMMAL SOUND LAB</div><h1>動物叫聲合成試聽室</h1></div>
+      </div>
+      <div class="util">
+        <div class="badge">__VERSION__</div>
+        
+        <button id="theme" class="quiet sq" aria-label="切換明暗模式" title="切換明暗模式"><svg viewBox="0 0 24 24"><path d="M20.4 14.5A9.1 9.1 0 0 1 9.5 3.6a8.8 8.8 0 1 0 10.9 10.9Z"/></svg></button>
+      </div>
+    </div>
+    <nav class="animalbar" aria-label="切換動物與錄音">__ANIMALS__</nav>
+    <div class="source">
+      <div class="source-info"><b id="clipname"></b><span id="file"></span><span id="excerpt"></span></div>
+      <div id="info" title="M90 為涵蓋 90% 功率所需的峰值頻帶數。高週期性框的正規化自相關峰值至少 0.70。"></div>
+    </div>
+    <div class="console">
+      <div class="modes" role="group" aria-label="切換聆聽版本">
+        <button data-mode="O" title="播放原音（1）"><i></i>原音<span>Original</span></button>
+        <button data-mode="A" title="播放加法（2）"><i></i>加法<span>Additive</span></button>
+        <button data-mode="S" title="播放減法（3）"><i></i>減法<span>Subtractive</span></button>
+        <button data-mode="H" title="播放混合（4）"><i></i>混合<span>Hybrid</span></button>
+      </div>
+      <div class="plot-nav"><div class="track"><span id="liveLed"></span><b id="track">原音</b><span id="pending" role="status"></span></div>
+        <div class="views" role="group" aria-label="訊號圖"><button id="wave" aria-pressed="true">波形</button><button id="spectrum" aria-pressed="false">頻譜</button></div>
+      </div>
+      <div class="chart" id="chart">
+        <canvas id="plot" aria-label="當前聲音的波形或頻譜"></canvas>
+        <div id="curtain"></div><div id="needle"></div>
+        <input type="range" min="0" step=".001" max="5" value="0" id="timeline" aria-label="拖曳波形設定播放位置">
+      </div>
+      <div class="ticklabels" id="ticks" aria-hidden="true"></div>
+      <div class="transport">
+        <div class="transport-left">
+          <button id="play" aria-label="播放" title="播放或暫停（空白鍵）"><svg viewBox="0 0 22 22" id="play-icon"><path fill="currentColor" stroke="none" d="M5 3.4a1 1 0 0 1 1.5-.87l13.1 7.6a1 1 0 0 1 0 1.74L6.5 19.47A1 1 0 0 1 5 18.6Z"/></svg><svg viewBox="0 0 22 22" id="pause-icon" hidden><path stroke-width="4.5" stroke-linecap="butt" d="M6.5 3v16m9-16v16"/></svg></button>
+          <button id="home" class="mini" aria-label="回到開頭" title="回到開頭"><svg viewBox="0 0 24 24"><path d="M5 5v14m14-13L9 12l10 6Z"/></svg></button>
+          <button id="loop" class="mini" aria-pressed="true" title="切換循環播放" aria-label="循環播放"><svg viewBox="0 0 24 24"><path d="M16 2l4 4-4 4m4-4H7a4 4 0 0 0-4 4v1m5 11-4-4 4-4m-4 4h13a4 4 0 0 0 4-4v-1"/></svg><span>循環</span></button>
+          <div class="clock"><span id="position">0.00</span> / <span id="duration">5.00</span> s</div>
+        </div>
+        <div class="right">
+          <label class="volume"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Zm13 0a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg><input id="vol" aria-label="試聽音量" type="range" min="0" max="100" step="1" value="55"></label>
+          <button id="download" aria-label="匯出 WAV" title="下載目前版本，不受試聽音量影響"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>匯出 WAV</button>
+        </div>
+      </div>
+    </div>
+    <div id="error" role="alert" hidden></div>
+    <div class="linehead"><h2>合成參數</h2><span class="hint">按上方模式開始試聽，播放中可拖曳滑桿。</span>
+      <button id="reset" class="quiet"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>重設參數</button>
+    </div>
+    <div class="cards">
+      <div class="card a">
+        <div class="cardtop"><label for="k">正弦波數量</label><span>Additive</span></div>
+        <div class="adjust"><button aria-label="減少一條正弦波" data-step="-1" data-for="k">−</button><output for="k" id="kval">8</output><button aria-label="增加一條正弦波" data-step="1" data-for="k">＋</button></div>
+        <input id="k" type="range" min="1" max="32" value="8" step="1">
+        <div class="ends"><span>1 條</span><span id="kmax">32 條</span></div>
+        <div class="pick" role="group" aria-label="加法頻率選取方式"><button data-kind="free">自由選峰</button><button data-kind="harm">時變諧波</button></div>
+        <div class="explain" id="adesc"></div>
+      </div>
+      <div class="card s">
+        <div class="cardtop"><label for="p">LPC 階數</label><span>Subtractive</span></div>
+        <div class="adjust"><button aria-label="降低一階 LPC" data-step="-1" data-for="p">−</button><output for="p" id="pval">24</output><button aria-label="提高一階 LPC" data-step="1" data-for="p">＋</button></div>
+        <input id="p" type="range" min="2" max="64" value="24" step="1">
+        <div class="ends"><span>2 階</span><span>64 階</span></div>
+        <div class="pick" role="group" aria-label="減法激勵訊號"><button data-exc="noise">白噪聲</button><button data-exc="pulse">週期脈衝</button></div>
+        <div class="explain" id="sdesc"></div>
+      </div>
+      <div class="card h">
+        <div class="cardtop"><label for="mix">混合比例</label><span>Hybrid</span></div>
+        <div class="adjust"><button aria-label="增加加法比重" data-step="-1" data-for="mix">−</button><output for="mix" id="mval">50 : 50</output><button aria-label="增加濾波比重" data-step="1" data-for="mix">＋</button></div>
+        <input id="mix" type="range" min="0" max="100" value="50" step="1">
+        <div class="ends"><span id="left-label">加法 50%</span><span id="right-label">減法 50%</span></div>
+        <div class="pick" role="group" aria-label="混合模型"><button data-mix="direct">直接混合</button><button data-mix="resid">殘差混合</button></div>
+        <div class="explain" id="hdesc"></div>
+      </div>
+    </div>
+    <div class="presets">
+      <b>__PRESETS__</b>
+      <div class="preset-btns">
+        <button data-set="A8">A8　八峰</button>
+        <button data-set="H12">H12　十二諧波</button>
+        <button data-set="N24">N24　白噪聲</button>
+        <button data-set="P24">P24　脈衝</button>
+        <button data-set="HY">HY　八峰＋殘差</button>
+      </div>
+    </div>
+    <div class="guide"><span class="info-icon">i</span><span id="guidetext"></span></div>
+    <details><summary>播放操作、合成方法與錄音來源</summary>
+      <p><b>操作</b>　點選上方的錄音編號，再選原音、加法、減法或混合即可開始播放。切換錄音從頭開始，保留合成設定。更改模式或參數時，音訊會在相同時間點接續。點波形可以跳轉。按空白鍵播放或暫停，數字鍵 1–4 依序試聽四種模式。調整參數時若已暫停，可按播放鍵試聽。</p>
+      <p><b>錄音</b>　__ABOUT__ 取樣率 44.1 kHz，16 位元，單聲道。M90 是涵蓋 90% 功率所需的峰值頻帶數，顯示各有效音框的中位數。高週期性框的正規化自相關峰值至少為 0.70。原音的音框、候選基頻和頻譜峰已預先分析，合成運算在瀏覽器本機進行，無需連線。</p>
+      <p><b>加法</b>　每框 2,048 點，位移 512 點，採 Hann 窗。有效框為去平均後的 RMS 距最強框 30 dB 以內者。自由選峰從 80 Hz–10 kHz 取 1–32 個強峰。時變諧波以 70–1,200 Hz 搜尋範圍的候選基頻產生 1–16 條整數倍諧波。每次改變數量都會重算最小平方擬合的振幅及相位。週期性較弱時，候選基頻可能不穩定。</p>
+      <p><b>減法</b>　以自相關法估計 2–64 階 LPC。可使用固定白噪聲或跟隨基頻的連續脈衝列。濾波器每框預跑 2,048 點、匹配 Hann 加權能量後重疊相加。固定噪聲可避免調整參數時更換亂數。</p>
+      <p><b>混合</b>　比例代表兩路振幅的線性增益。直接混合先匹配兩路 RMS，兩端分別等於加法與減法。殘差混合會對「原音減去加法」重新估計 LPC，再用選定的激勵重建殘差，最右端只有濾波後的殘差。HY 預設為自由八峰加上 24 階白噪聲 LPC 重建的殘差，兩路等增益。播放混合版本時，調整正弦波數量或階數都會保留混合模式。</p>
+      <p><b>音量與匯出</b>　使用 10 ms 淡入淡出並匹配每段的目標 RMS。若峰值會超過 0.90，則降低整段增益。頻譜圖顯示有效框的平均功率，灰色為原音，彩色為當前版本。匯出 WAV 包含目前整段聲音與設定名稱，播放器音量不影響輸出。為減小檔案，候選頻率與噪聲分別以 32 位元浮點數及 16 位元整數儲存，與離線實驗可能有細微數值差異。</p>
+      <p><b>來源</b>　<a target="_blank" rel="noopener noreferrer" href="https://github.com/karolpiczak/ESC-50/blob/master/LICENSE">ESC-50 · Karol J. Piczak</a>，原始錄音來自 Freesound。供課堂研究試聽，已調整增益及合成，輕量版另行裁切。</p>
+      <div id="credits">__CREDITS__</div>
+    </details>
+  </div>
+</div>

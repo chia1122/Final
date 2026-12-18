@@ -53,7 +53,7 @@ def build():
     markup=source('live_panel.html').replace('/* STYLES */',source('live_styles.css'))
     panel='<div id="studio"></div><template id="studio-ui">'+markup+'</template>'
     panel+='<script type="application/json" id="studio-data">'+data+'</script>'
-    panel+='<script>\n(()=>{\n"use strict";\n'+engine+'\n'+source('live_player.js')+'\n})();\n</script>'
+    panel+='<script>\n(()=>{\n"use strict";\n'+engine+'\n'+source('live_spectrum.js')+'\n'+source('live_player.js')+'\n})();\n</script>'
     head,body=lite.split('<body>',1)
     body=body.split('</body>')[0]
     head=head.split('<title>')[0]+'<title>烏鴉合成試聽室 · ASAS</title>'+head.split('</title>',1)[1]
@@ -69,6 +69,22 @@ def build():
     result=head+'<body>'+message+panel+'<div id="paper" hidden><div class="back-studio"><button id="return-studio">← 返回即時合成試聽室</button></div>'+body+'</div></body></html>'
     (HERE/'ASAS_crow_live.html').write_text(result,encoding='utf-8',newline='\n')
     print('Total bytes',len(result.encode('utf8')),'sound data',len(data))
+    # Lightweight alternative for devices with restrictive preview limits.
+    tiny=json.loads(data)
+    tiny['items']=tiny['items'][:4]
+    filename=tiny['items'][0]['file']
+    assert all(s['file']==filename for s in tiny['items'])
+    tiny['raw']={filename:tiny['raw'][filename]}
+    mini=panel.replace(data,json.dumps(tiny,ensure_ascii=False,separators=(',',':')))
+    mini=mini.replace('id="report"','id="report" hidden').replace('id="blind"','id="blind" hidden')
+    mini=mini.replace('ASAS　/　SOUND SYNTHESIS','ASAS　/　輕量版')
+    mini=mini.split('<a target="_blank" rel="noreferrer" href="https://freesound.org/people/inchadney/')[0].rstrip('、 \n')+'。本頁包含裁切、調整增益與重建音訊。</p>'+mini[mini.index('</details>'):]
+    mini=mini.replace('試聽頁重新合成的 PCM 與原盲聽 MP3 會有編碼和增益差異。','本版保留前四組的所有合成控制與預設。重新合成的 PCM 與盲聽 MP3 有編碼和增益差異。')
+    mhead='<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>烏鴉合成試聽室 · 輕量版</title><style>body{margin:0}</style></head>'
+    short=mhead+'<body>'+message+mini+'</body></html>'
+    assert short.count('<script')==short.count('</script>')==2 and 'inchadney' not in short
+    (HERE/'ASAS_crow_live_mini.html').write_text(short,encoding='utf-8',newline='\n')
+    print('Mini bytes',len(short.encode('utf8')))
 
 if __name__=='__main__':build()
 
